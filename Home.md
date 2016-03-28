@@ -5,4 +5,4 @@ Welcome to the C-interview wiki!
 用const修饰符声明的成员叫常量，是在编译期初始化 并 嵌入到客户端程序  
 用static readonly修饰符声明的成员依然是变量，只不过具有和常量类似的使用方法：通过类进行访问、初始化后不可以修改。但与常量不同的是这种变量是在运行期初始化。
 ####3. extern是什么意思？
-extern修饰符用于声明由程序集外部实现的成员函数，经常用于系统API函数的调用（通过DllImport）。注意，和DllImport一起使用时要加上static修饰符，
+extern修饰符用于声明由程序集外部实现的成员函数，经常用于系统API函数的调用（通过DllImport）。注意，和DllImport一起使用时要加上static修饰符，也可以用于对同一程序集不同版本组件的调用（用extern声明别名），不能与abstract修饰符同时使用。
