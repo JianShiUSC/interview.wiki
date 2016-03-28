@@ -62,6 +62,7 @@ String在进行运算时（如赋值、拼接等）会产生一个新的实例�
 * 运算时会产生一个新的实例
 * String对象一旦生成不可改变（Immutable）
 * 定义相等运算符（== 和 !=）是为了比较String对象的值（而不是引用）  
+
 ####23. explicit 和 implicit 的含义？
 explicit 和 implicit 属于转换运算符，如用这两者可以让我们自定义的类型支持相互交换
 explicit 表示显示转换，如从 A -> B 必须进行强制类型转换（B = (B)A）
