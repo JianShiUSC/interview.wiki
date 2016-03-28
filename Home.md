@@ -1,4 +1,4 @@
-Welcome to the C Sharp-interview wiki!
+Welcome to the C Sharp interview wiki!
 ####1. 静态成员和非静态成员的区别？  
 静态变量使用 static 修饰符进行声明，在类被实例化时创建，通过类进行访问。不带有 static 修饰符声明的变量 称作 非静态变量，在对象被实例化时创建，通过对象进行访问。一个类的所有实例的同一静态变量都是同一个值，同一个类的不同实例的同一非静态变量可以是不同的。静态函数的实现里不能使用非静态成员，如非静态变量、非静态函数等。  
 ####2. const 和 static readonly 区别？  
