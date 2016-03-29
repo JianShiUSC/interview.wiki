@@ -16,8 +16,10 @@ Some features include Object Oriented, Platform Independent, Robust, Interpreted
 
 6. Why is Java Architectural Neutral?  
 It’s compiler generates an architecture-neutral object file format, which makes the compiled code to be executable on many processors, with the presence of Java runtime system.
+
 7. How Java enabled High Performance?  
 Java uses Just-In-Time compiler to enable high performance. Just-In-Time compiler is a program that turns Java bytecode, which is a program that contains instructions that must be interpreted into instructions that can be sent directly to the processor.
+
 8. Why Java is considered dynamic?  
 It is designed to adapt to an evolving environment. Java programs can carry extensive amount of run-time information that can be used to verify and resolve accesses to objects on run-time.
 
@@ -32,7 +34,7 @@ Some Java keywords are import, super, finally, etc.
 
 12. What do you mean by Object?  
 Object is a runtime entity and it’s state is stored in fields and behavior is shown via methods. Methods operate on an object's internal state and serve as the primary mechanism for object-to-object communication.
-Define class?
+13. Define class?
 A class is a blue print from which individual objects are created. A class can contain fields and methods to describe the behavior of an object.
 What kind of variables a class can consist of?
 A class consist of Local variable, instance variables and class variables.
