@@ -43,62 +43,91 @@ A class consist of Local variable, instance variables and class variables.
 
 ####15. What is a Local Variable?
 Variables defined inside methods, constructors or blocks are called local variables. The variable will be declared and initialized within the method and it will be destroyed when the method has completed.
+
 ####16. What is a Instance Variable?
 Instance variables are variables within a class but outside any method. These variables are instantiated when the class is loaded.
+
 ####17. What is a Class Variable?
-These are variables declared with in a class, outside any method, with the static keyword.
+These are variables declared within a class, outside any method, with the static keyword.
+
 ####18. What is Singleton class?
 Singleton class control object creation, limiting the number to one but allowing the flexibility to create more objects if the situation changes.
+
 ####19. What do you mean by Constructor?
 Constructor gets invoked when a new object is created. Every class has a constructor. If we do not explicitly write a constructor for a class the java compiler builds a default constructor for that class.
+
 ####20. List the three steps for creating an Object for a class?
 An Object is first declared, then instantiated and then it is initialized.
+
 ####21. What is the default value of byte datatype in Java?
 Default value of byte datatype is 0.
+
 ####22. What is the default value of float and double datatype in Java?
-Default value of float and double datatype in different as compared to C/C++. For float its 0.0f and for double it’s 0.0d
+Default value of float and double datatype is different as compared to C/C++. For float its 0.0f and for double it’s 0.0d
+
 ####23. When a byte datatype is used?
-This data type is used to save space in large arrays, mainly in place of integers, since a byte is four times smaller than an int.
+This datatype is used to save space in large arrays, mainly in place of integers, since a byte is four times smaller than an int.
+
 ####24. What is a static variable?
 Class variables also known as static variables are declared with the static keyword in a class, but outside a method, constructor or a block.
+
 ####25. What do you mean by Access Modifier?
 Java provides access modifiers to set access levels for classes, variables, methods and constructors. A member has package or default accessibility when no accessibility modifier is specified.
+
 ####26. What is protected access modifier?
 Variables, methods and constructors which are declared protected in a superclass can be accessed only by the subclasses in other package or any class within the package of the protected members' class.
+
 ####27. What do you mean by synchronized Non Access Modifier?
 Java provides these modifiers for providing functionalities other than Access Modifiers, synchronized used to indicate that a method can be accessed by only one thread at a time.
+
 ####28. According to Java Operator precedence, which operator is considered to be with highest precedence?
-Postfix operators i.e () [] . is at the highest precedence.
+Postfix operators. i.e. () [] . is at the highest precedence.
+
 ####29. Variables used in a switch statement can be used with which datatypes?
 Variables used in a switch statement can only be a string, enum, byte, short, int, or char.
+
 ####30. When parseInt() method can be used?
 This method is used to get the primitive data type of a certain String.
+
 ####31. Why is String class considered immutable?
-The String class is immutable, so that once it is created a String object cannot be changed. Since String is immutable it can safely be shared between many threads ,which is considered very important for multithreaded programming.
+The String class is immutable, so that once it is created a String object cannot be changed. Since String is immutable it can safely be shared between many threads, which is considered very important for multithreaded programming.
+
 ####32. Why is StringBuffer called mutable?
-The String class is considered as immutable, so that once it is created a String object cannot be changed. If there is a necessity to make alot of modifications to Strings of characters then StringBuffer should be used.
+The String class is considered as immutable, so that once it is created a String object cannot be changed. If there is a necessity to make a lot of modifications to Strings of characters, then StringBuffer should be used.
+
 ####33. What is the difference between StringBuffer and StringBuilder class?
-Use StringBuilder whenever possible because it is faster than StringBuffer. But, if thread safety is necessary then use StringBuffer objects.
+Use StringBuilder whenever possible because it is faster than StringBuffer. But if thread safety is necessary then use StringBuffer objects.
+
 ####34. Which package is used for pattern matching with regular expressions?
 java.util.regex package is used for this purpose.
+
 ####35. java.util.regex consists of which classes?
 java.util.regex consists of three classes − Pattern class, Matcher class and PatternSyntaxException class.
+
 ####36. What is finalize() method?
-It is possible to define a method that will be called just before an object's final destruction by the garbage collector. This method is called finalize( ), and it can be used to ensure that an object terminates cleanly.
+It is possible to define a method that will be called just before an object's final destruction by the garbage collector. This method is called finalize(), and it can be used to ensure that an object terminates cleanly.
+
 ####37. What is an Exception?
 An exception is a problem that arises during the execution of a program. Exceptions are caught by handlers positioned along the thread's method invocation stack.
+
 ####38. What do you mean by Checked Exceptions?
 It is an exception that is typically a user error or a problem that cannot be foreseen by the programmer. For example, if a file is to be opened, but the file cannot be found, an exception occurs. These exceptions cannot simply be ignored at the time of compilation.
+
 ####39. Explain Runtime Exceptions?
-It is an exception that occurs that probably could have been avoided by the programmer. As opposed to checked exceptions, runtime exceptions are ignored at the time of compliation.
+It is an exception that occurs that probably could have been avoided by the programmer. As opposed to checked exceptions, runtime exceptions are ignored at the time of compilation.
+
 ####40. Which are the two subclasses under Exception class?
 The Exception class has two main subclasses : IOException class and RuntimeException Class.
+
 ####41. When throws keyword is used?
-If a method does not handle a checked exception, the method must declare it using the throwskeyword. The throws keyword appears at the end of a method's signature.
+If a method does not handle a checked exception, the method must declare it using the throws keyword. The throws keyword appears at the end of a method's signature.
+
 ####42. When throw keyword is used?
 An exception can be thrown, either a newly instantiated one or an exception that you just caught, by using throw keyword.
+
 ####43. How finally used under Exception Handling?
 The finally keyword is used to create a block of code that follows a try block. A finally block of code always executes, whether or not an exception has occurred.
+
 ####44. What things should be kept in mind while creating your own exceptions in Java?
 While creating your own exception −
 * All exceptions must be a child of Throwable.
