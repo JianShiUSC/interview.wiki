@@ -227,215 +227,215 @@ It is part of the analysis of a program and describes a situation that a program
 Sub class inherits all the public and protected methods and the implementation. It also inherits all the default modifier methods and their implementation.
 ####100. How to add menushortcut to menu item?
 If there is a button instance called b1, you may add menu short cut by calling b1.setMnemonic('F'), so the user may be able to use Alt+F to click the button.
-101. Can you write a Java class that could be used both as an applet as well as an application?
+####101. Can you write a Java class that could be used both as an applet as well as an application?
 Yes, just add a main() method to the applet.
-102. What is the difference between Swing and AWT components?
+####102. What is the difference between Swing and AWT components?
 AWT components are heavy-weight, whereas Swing components are lightweight. Heavy weight components depend on the local windowing toolkit. For example, java.awt.Button is a heavy weight component, when it is running on the Java platform for Unix platform, it maps to a real Motif button.
-103. What's the difference between constructors and other methods?
+####103. What's the difference between constructors and other methods?
 Constructors must have the same name as the class and can not return a value. They are only called once while regular methods could be called many times.
-104. Is there any limitation of using Inheritance?
+####104. Is there any limitation of using Inheritance?
 Yes, since inheritance inherits everything from the super class and interface, it may make the subclass too clustering and sometimes error-prone when dynamic overriding or dynamic overloading in some situation.
-105. When is the ArrayStoreException thrown?
+####105. When is the ArrayStoreException thrown?
 When copying elements between different arrays, if the source or destination arguments are not arrays or their types are not compatible, an ArrayStoreException will be thrown.
-106. Can you call one constructor from another if a class has multiple constructors?
+####106. Can you call one constructor from another if a class has multiple constructors?
 Yes, use this() syntax.
-107. What's the difference between the methods sleep() and wait()?
+####107. What's the difference between the methods sleep() and wait()?
 The code sleep(2000); puts thread aside for exactly two seconds. The code wait(2000), causes a wait of up to two second. A thread could stop waiting earlier if it receives the notify() or notifyAll() call. The method wait() is defined in the class Object and the method sleep() is defined in the class Thread.
-108. When ArithmeticException is thrown?
+####108. When ArithmeticException is thrown?
 The ArithmeticException is thrown when integer is divided by zero or taking the remainder of a number by zero. It is never thrown in floating-point operations.
-109. What is a transient variable?
+####109. What is a transient variable?
 A transient variable is a variable that may not be serialized during Serialization and which is initialized by its default value during de-serialization,
-110. What is synchronization?
+####110. What is synchronization?
 Synchronization is the capability to control the access of multiple threads to shared resources. synchronized keyword in java provides locking which ensures mutual exclusive access of shared resource and prevent data race.
-111. What is the Collections API?
+####111. What is the Collections API?
 The Collections API is a set of classes and interfaces that support operations on collections of objects.
-112. Does garbage collection guarantee that a program will not run out of memory?
+####112. Does garbage collection guarantee that a program will not run out of memory?
 Garbage collection does not guarantee that a program will not run out of memory. It is possible for programs to use up memory resources faster than they are garbage collected. It is also possible for programs to create objects that are not subject to garbage collection.
-113. The immediate superclass of the Applet class?
+####113. The immediate superclass of the Applet class?
 Panel is the immediate superclass. A panel provides space in which an application can attach any other component, including other panels.
-114. Which Java operator is right associative?
+####114. Which Java operator is right associative?
 The = operator is right associative.
-115. What is the difference between a break statement and a continue statement?
+####115. What is the difference between a break statement and a continue statement?
 A break statement results in the termination of the statement to which it applies (switch, for, do, or while). A continue statement is used to end the current loop iteration and return control to the loop statement.
-116. If a variable is declared as private, where may the variable be accessed?
+####116. If a variable is declared as private, where may the variable be accessed?
 A private variable may only be accessed within the class in which it is declared.
-117. What is the purpose of the System class?
+####117. What is the purpose of the System class?
 The purpose of the System class is to provide access to system resources.
-118. List primitive Java types?
+####118. List primitive Java types?
 The eight primitive types are byte, char, short, int, long, float, double, and boolean.
-119. What is the relationship between clipping and repainting under AWT?
+####119. What is the relationship between clipping and repainting under AWT?
 When a window is repainted by the AWT painting thread, it sets the clipping regions to the area of the window that requires repainting.
-120. Which class is the immediate superclass of the Container class?
+####120. Which class is the immediate superclass of the Container class?
 Component class is the immediate super class.
-121. What class of exceptions are generated by the Java run-time system?
+####121. What class of exceptions are generated by the Java run-time system?
 The Java runtime system generates RuntimeException and Error exceptions.
-122. Under what conditions is an object's finalize() method invoked by the garbage collector?
+####122. Under what conditions is an object's finalize() method invoked by the garbage collector?
 The garbage collector invokes an object's finalize() method when it detects that the object has become unreachable.
-123. How can a dead thread be restarted?
+####123. How can a dead thread be restarted?
 A dead thread cannot be restarted.
-124. Which arithmetic operations can result in the throwing of an ArithmeticException?
+####124. Which arithmetic operations can result in the throwing of an ArithmeticException?
 Integer / and % can result in the throwing of an ArithmeticException.
-125. Variable of the boolean type is automatically initialized as?
+####125. Variable of the boolean type is automatically initialized as?
 The default value of the boolean type is false.
-126. Can try statements be nested?
+####126. Can try statements be nested?
 Yes
-127. What are ClassLoaders?
+####127. What are ClassLoaders?
 A class loader is an object that is responsible for loading classes. The class ClassLoader is an abstract class.
-128. What is the difference between an Interface and an Abstract class?
+####128. What is the difference between an Interface and an Abstract class?
 An abstract class can have instance methods that implement a default behavior. An Interface can only declare constants and instance methods, but cannot implement default behavior and all methods are implicitly abstract. An interface has all public members and no implementation.
-129. What will happen if static modifier is removed from the signature of the main method?
+####129. What will happen if static modifier is removed from the signature of the main method?
 Program throws "NoSuchMethodError" error at runtime.
-130. What is the default value of an object reference declared as an instance variable?
+####130. What is the default value of an object reference declared as an instance variable?
 Null, unless it is defined explicitly.
-131. Can a top level class be private or protected?
+####131. Can a top level class be private or protected?
 No, a top level class can not be private or protected. It can have either "public" or no modifier.
-132. Why do we need wrapper classes?
+####132. Why do we need wrapper classes?
 We can pass them around as method parameters where a method expects an object. It also provides utility methods.
-133. What is the difference between error and an exception?
+####133. What is the difference between error and an exception?
 An error is an irrecoverable condition occurring at runtime. Such as OutOfMemory error. Exceptions are conditions that occur because of bad input etc. e.g. FileNotFoundException will be thrown if the specified file does not exist.
-134. Is it necessary that each try block must be followed by a catch block?
+####134. Is it necessary that each try block must be followed by a catch block?
 It is not necessary that each try block must be followed by a catch block. It should be followed by either a catch block or a finally block.
-135. When a thread is created and started, what is its initial state?
+####135. When a thread is created and started, what is its initial state?
 A thread is in the ready state as initial state after it has been created and started.
-136. What is the Locale class?
+####136. What is the Locale class?
 The Locale class is used to tailor program output to the conventions of a particular geographic, political, or cultural region.
-137. What are synchronized methods and synchronized statements?
+####137. What are synchronized methods and synchronized statements?
 Synchronized methods are methods that are used to control access to an object. A synchronized statement can only be executed after a thread has acquired the lock for the object or class referenced in the synchronized statement.
-138. What is runtime polymorphism or dynamic method dispatch?
+####138. What is runtime polymorphism or dynamic method dispatch?
 Runtime polymorphism or dynamic method dispatch is a process in which a call to an overridden method is resolved at runtime rather than at compile-time. In this process, an overridden method is called through the reference variable of a superclass.
-139. What is Dynamic Binding(late binding)?
+####139. What is Dynamic Binding(late binding)?
 Binding refers to the linking of a procedure call to the code to be executed in response to the call. Dynamic binding means that the code associated with a given procedure call is not known until the time of the call at run-time.
-140. Can constructor be inherited?
+####140. Can constructor be inherited?
 No, constructor cannot be inherited.
-141. What are the advantages of ArrayList over arrays?
+####141. What are the advantages of ArrayList over arrays?
 ArrayList can grow dynamically and provides more powerful insertion and search mechanisms than arrays.
-142. Why deletion in LinkedList is fast than ArrayList?
+####142. Why deletion in LinkedList is fast than ArrayList?
 Deletion in linked list is fast because it involves only updating the next pointer in the node before the deleted node and updating the previous pointer in the node after the deleted node.
-143. How do you decide when to use ArrayList and LinkedList?
+####143. How do you decide when to use ArrayList and LinkedList?
 If you need to frequently add and remove elements from the middle of the list and only access the list elements sequentially, then LinkedList should be used. If you need to support random access, without inserting or removing elements from any place other than the end, then ArrayList should be used.
-144. What is a Values Collection View ?
+####144. What is a Values Collection View ?
 It is a collection returned by the values() method of the Map Interface, It contains all the objects present as values in the map.
-145. What is dot operator?
+####145. What is dot operator?
 The dot operator(.) is used to access the instance variables and methods of class objects.It is also used to access classes and sub-packages from a package.
-146. Where and how can you use a private constructor?
+####146. Where and how can you use a private constructor?
 Private constructor is used if you do not want other classes to instantiate the object and to prevent subclassing.T
-147. What is type casting?
+####147. What is type casting?
 Type casting means treating a variable of one type as though it is another type.
-148. Describe life cycle of thread?
+####148. Describe life cycle of thread?
 A thread is a execution in a program. The life cycle of a thread include −
 Newborn state
 Runnable state
 Running state
 Blocked state
 Dead state
-149. What is the difference between the >> and >>> operators?
+####149. What is the difference between the >> and >>> operators?
 The >> operator carries the sign bit when shifting right. The >>> zero-fills bits that have been shifted out.
-150. Which method of the Component class is used to set the position and size of a component?
+####150. Which method of the Component class is used to set the position and size of a component?
 setBounds() method is used for this purpose.
-151. What is the range of the short type?
+####151. What is the range of the short type?
 The range of the short type is -(2^15) to 2^15 - 1.
-152. What is the immediate superclass of Menu?
+####152. What is the immediate superclass of Menu?
 MenuItem class
-153. Does Java allow Default Arguments?
+####153. Does Java allow Default Arguments?
 No, Java does not allow Default Arguments.
-154. Which number is denoted by leading zero in java?
+####154. Which number is denoted by leading zero in java?
 Octal Numbers are denoted by leading zero in java, example: 06
-155. Which number is denoted by leading 0x or 0X in java?
+####155. Which number is denoted by leading 0x or 0X in java?
 Hexadecimal Numbers are denoted by leading 0x or 0X in java, example − 0XF
-156. Break statement can be used as labels in Java?
+####156. Break statement can be used as labels in Java?
 Yes, an example can be break one;
-157. Where import statement is used in a Java program?
+####157. Where import statement is used in a Java program?
 Import statement is allowed at the beginning of the program file after package statement.
 Explain suspend() method under Thread class>
 It is used to pause or temporarily stop the execution of the thread.
-158. Explain isAlive() method under Thread class?
+####158. Explain isAlive() method under Thread class?
 It is used to find out whether a thread is still running or not.
-159. What is currentThread()?
+####159. What is currentThread()?
 It is a public static method used to obtain a reference to the current thread.
-160. Explain main thread under Thread class execution?
+####160. Explain main thread under Thread class execution?
 The main thread is created automatically and it begins to execute immediately when a program starts. It ia thread from which all other child threads originate.
-161. Life cycle of an applet includes which steps?
+####161. Life cycle of an applet includes which steps?
 Life cycle involves the following steps −
 Initialization
 Starting
 Stopping
 Destroying
 Painting
-162. Why is the role of init() method under applets?
+####162. Why is the role of init() method under applets?
 It initializes the applet and is the first method to be called.
-163. Which method is called by Applet class to load an image?
+####163. Which method is called by Applet class to load an image?
 getImage(URL object, filename) is used for this purpose.
-164. Define code as an attribute of Applet?
+####164. Define code as an attribute of Applet?
 It is used to specify the name of the applet class.
-165. Define canvas?
+####165. Define canvas?
 It is a simple drawing surface which are used for painting images or to perform other graphical operations.
-166. Define Network Programming?
+####166. Define Network Programming?
 It refers to writing programs that execute across multiple devices (computers), in which the devices are all connected to each other using a network.
-167. What is a Socket?
+####167. What is a Socket?
 Sockets provide the communication mechanism between two computers using TCP. A client program creates a socket on its end of the communication and attempts to connect that socket to a server.
-168. Advantages of Java Sockets?
+####168. Advantages of Java Sockets?
 Sockets are flexible and sufficient. Efficient socket based programming can be easily implemented for general communications. It cause low network traffic.
-169. Disadvantages of Java Sockets?
+####169. Disadvantages of Java Sockets?
 Socket based communications allows only to send packets of raw data between applications. Both the client-side and server-side have to provide mechanisms to make the data useful in any way.
-170. Which class is used by server applications to obtain a port and listen for client requests?
+####170. Which class is used by server applications to obtain a port and listen for client requests?
 java.net.ServerSocket class is used by server applications to obtain a port and listen for client requests
-171. Which class represents the socket that both the client and server use to communicate with each other?
+####171. Which class represents the socket that both the client and server use to communicate with each other?
 java.net.Socket class represents the socket that both the client and server use to communicate with each other.
-172. Why Generics are used in Java?
+####172. Why Generics are used in Java?
 Generics provide compile-time type safety that allows programmers to catch invalid types at compile time. Java Generic methods and generic classes enable programmers to specify, with a single method declaration, a set of related methods or, with a single class declaration, a set of related types.
-173. What environment variables do I need to set on my machine in order to be able to run Java programs?
+####173. What environment variables do I need to set on my machine in order to be able to run Java programs?
 CLASSPATH and PATH are the two variables.
-174. Is there any need to import java.lang package?
+####174. Is there any need to import java.lang package?
 No, there is no need to import this package. It is by default loaded internally by the JVM.
-175. What is Nested top-level class?
+####175. What is Nested top-level class?
 If a class is declared within a class and specify the static modifier, the compiler treats the class just like any other top-level class. Nested top-level class is an Inner class.
-176. What is Externalizable interface?
+####176. What is Externalizable interface?
 Externalizable is an interface which contains two methods readExternal and writeExternal. These methods give you a control over the serialization mechanism.
-177. If System.exit (0); is written at the end of the try block, will the finally block still execute?
+####177. If System.exit (0); is written at the end of the try block, will the finally block still execute?
 No in this case the finally block will not execute because when you say System.exit (0); the control immediately goes out of the program, and thus finally never executes.
-178. What is daemon thread?
+####178. What is daemon thread?
 Daemon thread is a low priority thread, which runs intermittently in the back ground doing the garbage collection operation for the java runtime system.
-179. Which method is used to create the daemon thread?
+####179. Which method is used to create the daemon thread?
 setDaemon method is used to create a daemon thread.
-180. Which method must be implemented by all threads?
+####180. Which method must be implemented by all threads?
 All tasks must implement the run() method
-181. What is the GregorianCalendar class?
+####181. What is the GregorianCalendar class?
 The GregorianCalendar provides support for traditional Western calendars
-182. What is the SimpleTimeZone class?
+####182. What is the SimpleTimeZone class?
 The SimpleTimeZone class provides support for a Gregorian calendar .
-183. What is the difference between the size and capacity of a Vector?
+####183. What is the difference between the size and capacity of a Vector?
 The size is the number of elements actually stored in the vector, while capacity is the maximum number of elements it can store at a given instance of time.
-184. Can a vector contain heterogenous objects?
+####184. Can a vector contain heterogenous objects?
 Yes a Vector can contain heterogenous objects. Because a Vector stores everything in terms of Object.
-185. What is an enumeration?
+####185. What is an enumeration?
 An enumeration is an interface containing methods for accessing the underlying data structure from which the enumeration is obtained. It allows sequential access to all the elements stored in the collection.
-186. What is difference between Path and Classpath?
+####186. What is difference between Path and Classpath?
 Path and Classpath are operating system level environment variales. Path is defines where the system can find the executables(.exe) files and classpath is used to specify the location of .class files.
-187. Can a class declared as private be accessed outside it's package?
+####187. Can a class declared as private be accessed outside it's package?
 No, it's not possible to accessed outside it's package.
-188. What are the restriction imposed on a static method or a static block of code?
+####188. What are the restriction imposed on a static method or a static block of code?
 A static method should not refer to instance variables without creating an instance and cannot use "this" operator to refer the instance.
-189. Can an Interface extend another Interface?
+####189. Can an Interface extend another Interface?
 Yes an Interface can inherit another Interface, for that matter an Interface can extend more than one Interface.
-190. Which object oriented Concept is achieved by using overloading and overriding?
+####190. Which object oriented Concept is achieved by using overloading and overriding?
 Polymorphism
-191. What is an object's lock and which object's have locks?
+####191. What is an object's lock and which object's have locks?
 An object's lock is a mechanism that is used by multiple threads to obtain synchronized access to the object. A thread may execute a synchronized method of an object only after it has acquired the object's lock.
-192. What is Downcasting?
+####192. What is Downcasting?
 It is the casting from a general to a more specific type, i.e. casting down the hierarchy.
-193. What are order of precedence and associativity and how are they used?
+####193. What are order of precedence and associativity and how are they used?
 Order of precedence determines the order in which operators are evaluated in expressions. Associatity determines whether an expression is evaluated left-to-right or right-to-left.
-194. If a method is declared as protected, where may the method be accessed?
+####194. If a method is declared as protected, where may the method be accessed?
 A protected method may only be accessed by classes or interfaces of the same package or by subclasses of the class in which it is declared.
-195. What is the difference between inner class and nested class?
+####195. What is the difference between inner class and nested class?
 When a class is defined within a scope of another class, then it becomes inner class. If the access modifier of the inner class is static, then it becomes nested class.
-196. What restrictions are placed on method overriding?
+####196. What restrictions are placed on method overriding?
 Overridden methods must have the same name, argument list, and return type. The overriding method may not limit the access of the method it overrides.
-197. What is constructor chaining and how is it achieved in Java?
+####197. What is constructor chaining and how is it achieved in Java?
 A child object constructor always first needs to construct its parent. In Java it is done via an implicit call to the no-args constructor as the first statement.
-198. Can a double value be cast to a byte?
+####198. Can a double value be cast to a byte?
 Yes, a double value can be cast to a byte.
-199. How does a try statement determine which catch clause should be used to handle an exception?
+####199. How does a try statement determine which catch clause should be used to handle an exception?
 When an exception is thrown within the body of a try statement, the catch clauses of the try statement are examined in the order in which they appear. The first catch clause that is capable of handling the exception is executed. The remaining catch clauses are ignored.
-200. What will be the default values of all the elements of an array defined as an instance variable?
+####200. What will be the default values of all the elements of an array defined as an instance variable?
 If the array is an array of primitive types, then all the elements of the array will be initialized to the default value corresponding to that primitive type.
