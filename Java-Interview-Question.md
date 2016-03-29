@@ -1,154 +1,154 @@
-1. Why main should be static?  
+####1. Why main should be static?  
 Because, in Java a function or variable in class in unaccessible untill an Object is created from the class, but the 'main' function is supposed to run at startup(without Object initiation) by JVM. So the 'main' is declared public as well as static so that it can be accessed outside class & without even an Object is created.
 
-2. Main string args[]  
+####2. Main string args[]  
 In Java args contains the supplied command-line arguments as an array of String objects.
 In other words, if you run your program as java MyProgram one two then args will contain ["one", "two"]. Dear readers, these Java Interview Questions have been designed especially to get you acquainted with the nature of questions you may encounter during your interview for the subject of Java Programming Language. As per my experience, good interviewers hardly planned to ask any particular question during your interview, normally questions start with some basic concept of the subject and later they continue based on further discussion and what you answer −
 
-3. What do you know about Java?  
+####3. What do you know about Java?  
 Java is a high-level programming language originally developed by Sun Microsystems and released in 1995. Java runs on a variety of platforms, such as Windows, Mac OS, and the various versions of UNIX.
 
-4. What are the supported platforms by Java Programming Language?  
+####4. What are the supported platforms by Java Programming Language?  
 Java runs on a variety of platforms, such as Windows, Mac OS, and the various versions of UNIX/Linux like HP-Unix, Sun Solaris, Redhat Linux, Ubuntu, CentOS, etc.
 
-5. List any five features of Java?  
+####5. List any five features of Java?  
 Some features include Object Oriented, Platform Independent, Robust, Interpreted, Multi-threaded
 
-6. Why is Java Architectural Neutral?  
+####6. Why is Java Architectural Neutral?  
 It’s compiler generates an architecture-neutral object file format, which makes the compiled code to be executable on many processors, with the presence of Java runtime system.
 
-7. How Java enabled High Performance?  
+####7. How Java enabled High Performance?  
 Java uses Just-In-Time compiler to enable high performance. Just-In-Time compiler is a program that turns Java bytecode, which is a program that contains instructions that must be interpreted into instructions that can be sent directly to the processor.
 
-8. Why Java is considered dynamic?  
+####8. Why Java is considered dynamic?  
 It is designed to adapt to an evolving environment. Java programs can carry extensive amount of run-time information that can be used to verify and resolve accesses to objects on run-time.
 
-9. What is Java Virtual Machine and how it is considered in context of Java’s platform independent feature?
+####9. What is Java Virtual Machine and how it is considered in context of Java’s platform independent feature?
 When Java is compiled, it is not compiled into platform specific machine, rather into platform independent byte code. This byte code is distributed over the web and interpreted by virtual Machine (JVM) on whichever platform it is being run.
 
-10. List two Java IDE’s?  
+####10. List two Java IDE’s?  
 Netbeans, Eclipse, etc.
 
-11. List some Java keywords(unlike C, C++ keywords)?  
+####11. List some Java keywords(unlike C, C++ keywords)?  
 Some Java keywords are import, super, finally, etc.
 
-12. What do you mean by Object?  
+####12. What do you mean by Object?  
 Object is a runtime entity and it’s state is stored in fields and behavior is shown via methods. Methods operate on an object's internal state and serve as the primary mechanism for object-to-object communication.
-13. Define class?  
+####13. Define class?  
 A class is a blue print from which individual objects are created. A class can contain fields and methods to describe the behavior of an object.
-14. What kind of variables a class can consist of?
+####14. What kind of variables a class can consist of?
 A class consist of Local variable, instance variables and class variables.
-15. What is a Local Variable?
+####15. What is a Local Variable?
 Variables defined inside methods, constructors or blocks are called local variables. The variable will be declared and initialized within the method and it will be destroyed when the method has completed.
-16. What is a Instance Variable?
+####16. What is a Instance Variable?
 Instance variables are variables within a class but outside any method. These variables are instantiated when the class is loaded.
-17. What is a Class Variable?
+####17. What is a Class Variable?
 These are variables declared with in a class, outside any method, with the static keyword.
-18. What is Singleton class?
+####18. What is Singleton class?
 Singleton class control object creation, limiting the number to one but allowing the flexibility to create more objects if the situation changes.
-19. What do you mean by Constructor?
+####19. What do you mean by Constructor?
 Constructor gets invoked when a new object is created. Every class has a constructor. If we do not explicitly write a constructor for a class the java compiler builds a default constructor for that class.
-20. List the three steps for creating an Object for a class?
+####20. List the three steps for creating an Object for a class?
 An Object is first declared, then instantiated and then it is initialized.
-21. What is the default value of byte datatype in Java?
+####21. What is the default value of byte datatype in Java?
 Default value of byte datatype is 0.
-22. What is the default value of float and double datatype in Java?
+####22. What is the default value of float and double datatype in Java?
 Default value of float and double datatype in different as compared to C/C++. For float its 0.0f and for double it’s 0.0d
-23. When a byte datatype is used?
+####23. When a byte datatype is used?
 This data type is used to save space in large arrays, mainly in place of integers, since a byte is four times smaller than an int.
-24. What is a static variable?
+####24. What is a static variable?
 Class variables also known as static variables are declared with the static keyword in a class, but outside a method, constructor or a block.
-25. What do you mean by Access Modifier?
+####25. What do you mean by Access Modifier?
 Java provides access modifiers to set access levels for classes, variables, methods and constructors. A member has package or default accessibility when no accessibility modifier is specified.
-26. What is protected access modifier?
+####26. What is protected access modifier?
 Variables, methods and constructors which are declared protected in a superclass can be accessed only by the subclasses in other package or any class within the package of the protected members' class.
-27. What do you mean by synchronized Non Access Modifier?
+####27. What do you mean by synchronized Non Access Modifier?
 Java provides these modifiers for providing functionalities other than Access Modifiers, synchronized used to indicate that a method can be accessed by only one thread at a time.
-28. According to Java Operator precedence, which operator is considered to be with highest precedence?
+####28. According to Java Operator precedence, which operator is considered to be with highest precedence?
 Postfix operators i.e () [] . is at the highest precedence.
-29. Variables used in a switch statement can be used with which datatypes?
+####29. Variables used in a switch statement can be used with which datatypes?
 Variables used in a switch statement can only be a string, enum, byte, short, int, or char.
-30. When parseInt() method can be used?
+####30. When parseInt() method can be used?
 This method is used to get the primitive data type of a certain String.
-31. Why is String class considered immutable?
+####31. Why is String class considered immutable?
 The String class is immutable, so that once it is created a String object cannot be changed. Since String is immutable it can safely be shared between many threads ,which is considered very important for multithreaded programming.
-32. Why is StringBuffer called mutable?
+####32. Why is StringBuffer called mutable?
 The String class is considered as immutable, so that once it is created a String object cannot be changed. If there is a necessity to make alot of modifications to Strings of characters then StringBuffer should be used.
-33. What is the difference between StringBuffer and StringBuilder class?
+####33. What is the difference between StringBuffer and StringBuilder class?
 Use StringBuilder whenever possible because it is faster than StringBuffer. But, if thread safety is necessary then use StringBuffer objects.
-34. Which package is used for pattern matching with regular expressions?
+####34. Which package is used for pattern matching with regular expressions?
 java.util.regex package is used for this purpose.
-35. java.util.regex consists of which classes?
+####35. java.util.regex consists of which classes?
 java.util.regex consists of three classes − Pattern class, Matcher class and PatternSyntaxException class.
-36. What is finalize() method?
+####36. What is finalize() method?
 It is possible to define a method that will be called just before an object's final destruction by the garbage collector. This method is called finalize( ), and it can be used to ensure that an object terminates cleanly.
-37. What is an Exception?
+####37. What is an Exception?
 An exception is a problem that arises during the execution of a program. Exceptions are caught by handlers positioned along the thread's method invocation stack.
-38. What do you mean by Checked Exceptions?
+####38. What do you mean by Checked Exceptions?
 It is an exception that is typically a user error or a problem that cannot be foreseen by the programmer. For example, if a file is to be opened, but the file cannot be found, an exception occurs. These exceptions cannot simply be ignored at the time of compilation.
-39. Explain Runtime Exceptions?
+####39. Explain Runtime Exceptions?
 It is an exception that occurs that probably could have been avoided by the programmer. As opposed to checked exceptions, runtime exceptions are ignored at the time of compliation.
-40. Which are the two subclasses under Exception class?
+####40. Which are the two subclasses under Exception class?
 The Exception class has two main subclasses : IOException class and RuntimeException Class.
-41. When throws keyword is used?
+####41. When throws keyword is used?
 If a method does not handle a checked exception, the method must declare it using the throwskeyword. The throws keyword appears at the end of a method's signature.
-42. When throw keyword is used?
+####42. When throw keyword is used?
 An exception can be thrown, either a newly instantiated one or an exception that you just caught, by using throw keyword.
-43. How finally used under Exception Handling?
+####43. How finally used under Exception Handling?
 The finally keyword is used to create a block of code that follows a try block. A finally block of code always executes, whether or not an exception has occurred.
-44. What things should be kept in mind while creating your own exceptions in Java?
+####44. What things should be kept in mind while creating your own exceptions in Java?
 While creating your own exception −
 * All exceptions must be a child of Throwable.
 * If you want to write a checked exception that is automatically enforced by the Handle or Declare Rule, you need to extend the Exception class.
 * You want to write a runtime exception, you need to extend the RuntimeException class.
-45. Define Inheritance?
+####45. Define Inheritance?
 It is the process where one object acquires the properties of another. With the use of inheritance the information is made manageable in a hierarchical order.
-46. When super keyword is used?
+####46. When super keyword is used?
 If the method overrides one of its superclass's methods, overridden method can be invoked through the use of the keyword super. It can be also used to refer to a hidden field.
-47. What is Polymorphism?
+####47. What is Polymorphism?
 Polymorphism is the ability of an object to take on many forms. The most common use of polymorphism in OOP occurs when a parent class reference is used to refer to a child class object.
-48. What is Abstraction?
+####48. What is Abstraction?
 It refers to the ability to make a class abstract in OOP. It helps to reduce the complexity and also improves the maintainability of the system.
-49. What is Abstract class?
+####49. What is Abstract class?
 These classes cannot be instantiated and are either partially implemented or not at all implemented. This class contains one or more abstract methods which are simply method declarations without a body.
-50. When Abstract methods are used?
+####50. When Abstract methods are used?
 If you want a class to contain a particular method but you want the actual implementation of that method to be determined by child classes, you can declare the method in the parent class as abstract.
-51. What is Encapsulation?
+####51. What is Encapsulation?
 It is the technique of making the fields in a class private and providing access to the fields via public methods. If a field is declared private, it cannot be accessed by anyone outside the class, thereby hiding the fields within the class. Therefore encapsulation is also referred to as data hiding.
-52. What is the primary benefit of Encapsulation?
+####52. What is the primary benefit of Encapsulation?
 The main benefit of encapsulation is the ability to modify our implemented code without breaking the code of others who use our code. With this Encapsulation gives maintainability, flexibility and extensibility to our code.
-53. What is an Interface?
+####53. What is an Interface?
 An interface is a collection of abstract methods. A class implements an interface, thereby inheriting the abstract methods of the interface.
-54. Give some features of Interface?
+####54. Give some features of Interface?
 It includes −
 Interface cannot be instantiated
 An interface does not contain any constructors.
 All of the methods in an interface are abstract.
-55. Define Packages in Java?
+####55. Define Packages in Java?
 A Package can be defined as a grouping of related types(classes, interfaces, enumerations and annotations ) providing access protection and name space management.
-56. Why Packages are used?
+####56. Why Packages are used?
 Packages are used in Java in-order to prevent naming conflicts, to control access, to make searching/locating and usage of classes, interfaces, enumerations and annotations, etc., easier.
-57. What do you mean by Multithreaded program?
+####57. What do you mean by Multithreaded program?
 A multithreaded program contains two or more parts that can run concurrently. Each part of such a program is called a thread, and each thread defines a separate path of execution.
-58. What are the two ways in which Thread can be created?
+####58. What are the two ways in which Thread can be created?
 Thread can be created by: implementing Runnable interface, extending the Thread class.
-59. What is an applet?
+####59. What is an applet?
 An applet is a Java program that runs in a Web browser. An applet can be a fully functional Java application because it has the entire Java API at its disposal.
-60. An applet extend which class?
+####60. An applet extend which class?
 An applet extends java.applet.Applet class.
-61. Explain garbage collection in Java?
+####61. Explain garbage collection in Java?
 It uses garbage collection to free the memory. By cleaning those objects that is no longer reference by any of the program.
-62. Define immutable object?
+####62. Define immutable object?
 An immutable object can’t be changed once it is created.
-63. Explain the usage of this() with constructors?
+####63. Explain the usage of this() with constructors?
 It is used with variables or methods and used to call constructer of same class.
-64. Explain Set Interface?
+####64. Explain Set Interface?
 It is a collection of element which cannot contain duplicate elements. The Set interface contains only methods inherited from Collection and adds the restriction that duplicate elements are prohibited.
-65. Explain TreeSet?
+####65. Explain TreeSet?
 It is a Set implemented when we want elements in a sorted order.
-66. What is Comparable Interface?
+####66. What is Comparable Interface?
 It is used to sort collections and arrays of objects using the collections.sort() and java.utils. The objects of the class implementing the Comparable interface can be ordered.
-67. Difference between throw and throws?
+####67. Difference between throw and throws?
 It includes:
 Throw is used to trigger an exception where as throws is used in declaration of exception.
 Without throws, Checked exception cannot be handled where as checked exception can be propagated with throws.
@@ -160,71 +160,71 @@ static − it allows main() to be called without instantiating a particular inst
 void − it affirns the compiler that no value is returned by main().
 main() − this method is called at the beginning of a Java program.
 String args[ ] − args parameter is an instance array of class String
-68. Define JRE i.e. Java Runtime Environment?
+####68. Define JRE i.e. Java Runtime Environment?
 Java Runtime Environment is an implementation of the Java Virtual Machine which executes Java programs. It provides the minimum requirements for executing a Java application;
-69. What is JAR file?
+####69. What is JAR file?
 JAR files is Java Archive fles and it aggregates many files into one. It holds Java classes in a library. JAR files are built on ZIP file format and have .jar file extension.
-70. What is a WAR file?
+####70. What is a WAR file?
 This is Web Archive File and used to store XML, java classes, and JavaServer pages. which is used to distribute a collection of JavaServer Pages, Java Servlets, Java classes, XML files, static Web pages etc.
-71. Define JIT compiler?
+####71. Define JIT compiler?
 It improves the runtime performance of computer programs based on bytecode.
-72. What is the difference between object oriented programming language and object based programming language?
+####72. What is the difference between object oriented programming language and object based programming language?
 Object based programming languages follow all the features of OOPs except Inheritance. JavaScript is an example of object based programming languages.
-73. What is the purpose of default constructor?
+####73. What is the purpose of default constructor?
 The java compiler creates a default constructor only if there is no constructor in the class.
-74. Can a constructor be made final?
+####74. Can a constructor be made final?
 No, this is not possible.
-75. What is static block?
+####75. What is static block?
 It is used to initialize the static data member, It is excuted before main method at the time of classloading.
-76. Define composition?
+####76. Define composition?
 Holding the reference of the other class within some other class is known as composition.
-77. What is function overloading?
+####77. What is function overloading?
 If a class has multiple functions by same name but different parameters, it is known as Method Overloading.
-78. What is function overriding?
+####78. What is function overriding?
 If a subclass provides a specific implementation of a method that is already provided by its parent class, it is known as Method Overriding.
-79. Difference between Overloading and Overriding?
+####79. Difference between Overloading and Overriding?
 Method overloading increases the readability of the program. Method overriding provides the specific implementation of the method that is already provided by its super class parameter must be different in case of overloading, parameter must be same in case of overriding.
-80. What is final class?
+####80. What is final class?
 Final classes are created so the methods implemented by that class cannot be overridden. It can’t be inherited.
-81. What is NullPointerException?
+####81. What is NullPointerException?
 A NullPointerException is thrown when calling the instance method of a null object, accessing or modifying the field of a null object etc.
-82. What are the ways in which a thread can enter the waiting state?
+####82. What are the ways in which a thread can enter the waiting state?
 A thread can enter the waiting state by invoking its sleep() method, by blocking on IO, by unsuccessfully attempting to acquire an object's lock, or by invoking an object's wait() method. It can also enter the waiting state by invoking its (deprecated) suspend() method.
-83. How does multi-threading take place on a computer with a single CPU?
+####83. How does multi-threading take place on a computer with a single CPU?
 The operating system's task scheduler allocates execution time to multiple tasks. By quickly switching between executing tasks, it creates the impression that tasks execute sequentially.
-84. What invokes a thread's run() method?
+####84. What invokes a thread's run() method?
 After a thread is started, via its start() method of the Thread class, the JVM invokes the thread's run() method when the thread is initially executed.
-85. Does it matter in what order catch statements for FileNotFoundException and IOException are written?
+####85. Does it matter in what order catch statements for FileNotFoundException and IOException are written?
 Yes, it does. The FileNoFoundException is inherited from the IOException. Exception's subclasses have to be caught first.
-86. What is the difference between yielding and sleeping?
+####86. What is the difference between yielding and sleeping?
 When a task invokes its yield() method, it returns to the ready state. When a task invokes its sleep() method, it returns to the waiting state.
-87. Why Vector class is used?
+####87. Why Vector class is used?
 The Vector class provides the capability to implement a growable array of objects. Vector proves to be very useful if you don't know the size of the array in advance, or you just need one that can change sizes over the lifetime of a program.
-88. How many bits are used to represent Unicode, ASCII, UTF-16, and UTF-8 characters?
+####88. How many bits are used to represent Unicode, ASCII, UTF-16, and UTF-8 characters?
 Unicode requires 16 bits and ASCII require 7 bits. Although the ASCII character set uses only 7 bits, it is usually represented as 8 bits. UTF-8 represents characters using 8, 16, and 18 bit patterns. UTF-16 uses 16-bit and larger bit patterns.
-89. What are Wrapper classes?
+####89. What are Wrapper classes?
 These are classes that allow primitive types to be accessed as objects. Example: Integer, Character, Double, Boolean etc.
-90. What is the difference between a Window and a Frame?
+####90. What is the difference between a Window and a Frame?
 The Frame class extends Window to define a main application window that can have a menu bar.
-91. Which package has light weight components?
+####91. Which package has light weight components?
 javax.Swing package. All components in Swing, except JApplet, JDialog, JFrame and JWindow are lightweight components.
-92. What is the difference between the paint() and repaint() methods?
+####92. What is the difference between the paint() and repaint() methods?
 The paint() method supports painting via a Graphics object. The repaint() method is used to cause paint() to be invoked by the AWT painting thread.
-93. What is the purpose of File class?
+####93. What is the purpose of File class?
 It is used to create objects that provide access to the files and directories of a local file system.
-94. What is the difference between the Reader/Writer class hierarchy and the InputStream/OutputStream class hierarchy?
+####94. What is the difference between the Reader/Writer class hierarchy and the InputStream/OutputStream class hierarchy?
 The Reader/Writer class hierarchy is character-oriented, and the InputStream/OutputStream class hierarchy is byte-oriented.
-95. Which class should you use to obtain design information about an object?
+####95. Which class should you use to obtain design information about an object?
 The Class class is used to obtain information about an object's design and java.lang.Class class instance represent classes, interfaces in a running Java application.
-96. What is the difference between static and non-static variables?
+####96. What is the difference between static and non-static variables?
 A static variable is associated with the class as a whole rather than with specific instances of a class. Non-static variables take on unique values with each object instance.
-97. What is Serialization and deserialization?
+####97. What is Serialization and deserialization?
 Serialization is the process of writing the state of an object to a byte stream. Deserialization is the process of restoring these objects.
-98. What are use cases?
+####98. What are use cases?
 It is part of the analysis of a program and describes a situation that a program might encounter and what behavior the program should exhibit in that circumstance.
-99. Explain the use of sublass in a Java program?
+####99. Explain the use of sublass in a Java program?
 Sub class inherits all the public and protected methods and the implementation. It also inherits all the default modifier methods and their implementation.
-100. How to add menushortcut to menu item?
+####100. How to add menushortcut to menu item?
 If there is a button instance called b1, you may add menu short cut by calling b1.setMnemonic('F'), so the user may be able to use Alt+F to click the button.
 101. Can you write a Java class that could be used both as an applet as well as an application?
 Yes, just add a main() method to the applet.
@@ -438,4 +438,3 @@ Yes, a double value can be cast to a byte.
 When an exception is thrown within the body of a try statement, the catch clauses of the try statement are examined in the order in which they appear. The first catch clause that is capable of handling the exception is executed. The remaining catch clauses are ignored.
 200. What will be the default values of all the elements of an array defined as an instance variable?
 If the array is an array of primitive types, then all the elements of the array will be initialized to the default value corresponding to that primitive type.
-
