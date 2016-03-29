@@ -100,7 +100,8 @@ The finally keyword is used to create a block of code that follows a try block. 
 While creating your own exception −
 * All exceptions must be a child of Throwable.
 * If you want to write a checked exception that is automatically enforced by the Handle or Declare Rule, you need to extend the Exception class.
-* You want to write a runtime exception, you need to extend the RuntimeException class.
+* You want to write a runtime exception, you need to extend the RuntimeException class.  
+
 ####45. Define Inheritance?
 It is the process where one object acquires the properties of another. With the use of inheritance the information is made manageable in a hierarchical order.
 ####46. When super keyword is used?
