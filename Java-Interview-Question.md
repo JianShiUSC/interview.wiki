@@ -136,14 +136,19 @@ While creating your own exception −
 
 ####45. Define Inheritance?
 It is the process where one object acquires the properties of another. With the use of inheritance the information is made manageable in a hierarchical order.
+
 ####46. When super keyword is used?
 If the method overrides one of its superclass's methods, overridden method can be invoked through the use of the keyword super. It can be also used to refer to a hidden field.
+
 ####47. What is Polymorphism?
 Polymorphism is the ability of an object to take on many forms. The most common use of polymorphism in OOP occurs when a parent class reference is used to refer to a child class object.
+
 ####48. What is Abstraction?
 It refers to the ability to make a class abstract in OOP. It helps to reduce the complexity and also improves the maintainability of the system.
+
 ####49. What is Abstract class?
 These classes cannot be instantiated and are either partially implemented or not at all implemented. This class contains one or more abstract methods which are simply method declarations without a body.
+
 ####50. When Abstract methods are used?
 If you want a class to contain a particular method but you want the actual implementation of that method to be determined by child classes, you can declare the method in the parent class as abstract.
 ####51. What is Encapsulation?
