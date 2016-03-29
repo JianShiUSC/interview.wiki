@@ -2,17 +2,17 @@
 Because in Java, a function or variable in class is unaccessible until an object is created from the class, but the 'main' function is supposed to run at startup (without object initiation) by JVM. So the 'main' is declared public as well as static so that it can be accessed outside class & without even an object is created.
 
 ####2. Main string args[]  
-In Java args contains the supplied command-line arguments as an array of String objects.
-In other words, if you run your program as java MyProgram one two then args will contain ["one", "two"]. Dear readers, these Java Interview Questions have been designed especially to get you acquainted with the nature of questions you may encounter during your interview for the subject of Java Programming Language. As per my experience, good interviewers hardly planned to ask any particular question during your interview, normally questions start with some basic concept of the subject and later they continue based on further discussion and what you answer −
+In Java, _args_ contains the supplied command-line arguments as an array of String objects.
+In other words, if you run your program as _java MyProgram one two_ then _args_ will contain ["one", "two"].
 
 ####3. What do you know about Java?  
 Java is a high-level programming language originally developed by Sun Microsystems and released in 1995. Java runs on a variety of platforms, such as Windows, Mac OS, and the various versions of UNIX.
 
 ####4. What are the supported platforms by Java Programming Language?  
-Java runs on a variety of platforms, such as Windows, Mac OS, and the various versions of UNIX/Linux like HP-Unix, Sun Solaris, Redhat Linux, Ubuntu, CentOS, etc.
+Java runs on a variety of platforms, such as Windows, Mac OS, and the various versions of UNIX/Linux, like HP-Unix, Sun Solaris, Redhat Linux, Ubuntu, CentOS, etc.
 
 ####5. List any five features of Java?  
-Some features include Object Oriented, Platform Independent, Robust, Interpreted, Multi-threaded
+Some features include Object Oriented, Platform Independent, Robust, Interpreted, Multi-threaded.
 
 ####6. Why is Java Architectural Neutral?  
 It’s compiler generates an architecture-neutral object file format, which makes the compiled code to be executable on many processors, with the presence of Java runtime system.
@@ -34,10 +34,13 @@ Some Java keywords are import, super, finally, etc.
 
 ####12. What do you mean by Object?  
 Object is a runtime entity and it’s state is stored in fields and behavior is shown via methods. Methods operate on an object's internal state and serve as the primary mechanism for object-to-object communication.
+
 ####13. Define class?  
 A class is a blue print from which individual objects are created. A class can contain fields and methods to describe the behavior of an object.
+
 ####14. What kind of variables a class can consist of?
 A class consist of Local variable, instance variables and class variables.
+
 ####15. What is a Local Variable?
 Variables defined inside methods, constructors or blocks are called local variables. The variable will be declared and initialized within the method and it will be destroyed when the method has completed.
 ####16. What is a Instance Variable?
