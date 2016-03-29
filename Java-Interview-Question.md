@@ -1,5 +1,5 @@
 ####1. Why main should be static?  
-Because, in Java a function or variable in class is unaccessible until an object is created from the class, but the 'main' function is supposed to run at startup (without object initiation) by JVM. So the 'main' is declared public as well as static so that it can be accessed outside class & without even an object is created.
+Because in Java, a function or variable in class is unaccessible until an object is created from the class, but the 'main' function is supposed to run at startup (without object initiation) by JVM. So the 'main' is declared public as well as static so that it can be accessed outside class & without even an object is created.
 
 ####2. Main string args[]  
 In Java args contains the supplied command-line arguments as an array of String objects.
