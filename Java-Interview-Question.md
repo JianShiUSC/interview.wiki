@@ -3,9 +3,7 @@ Because, in Java a function or variable in class in unaccessible untill an Objec
 
 2. Main string args[]  
 In Java args contains the supplied command-line arguments as an array of String objects.
-In other words, if you run your program as java MyProgram one two then args will contain ["one", "two"].
-
-Dear readers, these Java Interview Questions have been designed especially to get you acquainted with the nature of questions you may encounter during your interview for the subject of Java Programming Language. As per my experience, good interviewers hardly planned to ask any particular question during your interview, normally questions start with some basic concept of the subject and later they continue based on further discussion and what you answer −
+In other words, if you run your program as java MyProgram one two then args will contain ["one", "two"]. Dear readers, these Java Interview Questions have been designed especially to get you acquainted with the nature of questions you may encounter during your interview for the subject of Java Programming Language. As per my experience, good interviewers hardly planned to ask any particular question during your interview, normally questions start with some basic concept of the subject and later they continue based on further discussion and what you answer −
 
 3. What do you know about Java?  
 Java is a high-level programming language originally developed by Sun Microsystems and released in 1995. Java runs on a variety of platforms, such as Windows, Mac OS, and the various versions of UNIX.
