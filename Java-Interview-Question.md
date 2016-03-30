@@ -151,141 +151,204 @@ These classes cannot be instantiated and are either partially implemented or not
 
 ####50. When Abstract methods are used?
 If you want a class to contain a particular method but you want the actual implementation of that method to be determined by child classes, you can declare the method in the parent class as abstract.
+
 ####51. What is Encapsulation?
 It is the technique of making the fields in a class private and providing access to the fields via public methods. If a field is declared private, it cannot be accessed by anyone outside the class, thereby hiding the fields within the class. Therefore encapsulation is also referred to as data hiding.
+
 ####52. What is the primary benefit of Encapsulation?
 The main benefit of encapsulation is the ability to modify our implemented code without breaking the code of others who use our code. With this Encapsulation gives maintainability, flexibility and extensibility to our code.
+
 ####53. What is an Interface?
 An interface is a collection of abstract methods. A class implements an interface, thereby inheriting the abstract methods of the interface.
+
 ####54. Give some features of Interface?
 It includes −
-Interface cannot be instantiated
-An interface does not contain any constructors.
-All of the methods in an interface are abstract.
+* Interface cannot be instantiated
+* An interface does not contain any constructors.
+* All of the methods in an interface are abstract.
+
 ####55. Define Packages in Java?
-A Package can be defined as a grouping of related types(classes, interfaces, enumerations and annotations ) providing access protection and name space management.
+A Package can be defined as a grouping of related types (classes, interfaces, enumerations and annotations) providing access protection and name space management.
+
 ####56. Why Packages are used?
-Packages are used in Java in-order to prevent naming conflicts, to control access, to make searching/locating and usage of classes, interfaces, enumerations and annotations, etc., easier.
+Packages are used in Java in order to prevent naming conflicts, to control access, to make searching/locating and usage of classes, interfaces, enumerations and annotations, etc., easier.
+
 ####57. What do you mean by Multithreaded program?
 A multithreaded program contains two or more parts that can run concurrently. Each part of such a program is called a thread, and each thread defines a separate path of execution.
+
 ####58. What are the two ways in which Thread can be created?
 Thread can be created by: implementing Runnable interface, extending the Thread class.
+
 ####59. What is an applet?
 An applet is a Java program that runs in a Web browser. An applet can be a fully functional Java application because it has the entire Java API at its disposal.
+
 ####60. An applet extend which class?
 An applet extends java.applet.Applet class.
+
 ####61. Explain garbage collection in Java?
 It uses garbage collection to free the memory. By cleaning those objects that is no longer reference by any of the program.
+
 ####62. Define immutable object?
 An immutable object can’t be changed once it is created.
+
 ####63. Explain the usage of this() with constructors?
-It is used with variables or methods and used to call constructer of same class.
+It is used with variables or methods and used to call constructor of same class.
+
 ####64. Explain Set Interface?
 It is a collection of element which cannot contain duplicate elements. The Set interface contains only methods inherited from Collection and adds the restriction that duplicate elements are prohibited.
+
 ####65. Explain TreeSet?
 It is a Set implemented when we want elements in a sorted order.
+
 ####66. What is Comparable Interface?
 It is used to sort collections and arrays of objects using the collections.sort() and java.utils. The objects of the class implementing the Comparable interface can be ordered.
+
 ####67. Difference between throw and throws?
 It includes:
-Throw is used to trigger an exception where as throws is used in declaration of exception.
-Without throws, Checked exception cannot be handled where as checked exception can be propagated with throws.
-Explain the following line used under Java Program −
-public static void main (String args[ ])
-The following shows the explanation individually −
-public − it is the access specifier.
-static − it allows main() to be called without instantiating a particular instance of a class.
-void − it affirns the compiler that no value is returned by main().
-main() − this method is called at the beginning of a Java program.
-String args[ ] − args parameter is an instance array of class String
+* Throw is used to trigger an exception where as throws is used in declaration of exception.
+* Without throws, Checked exception cannot be handled where as checked exception can be propagated with throws.  
+
+####Explain the following line used under Java Program
+#####public static void main (String args[])
+The following shows the explanation individually  
+public − it is the access specifier.  
+static − it allows main() to be called without instantiating a particular instance of a class.  
+void − it affirns the compiler that no value is returned by main().  
+main() − this method is called at the beginning of a Java program.  
+String args[] − args parameter is an instance array of class String.  
+
 ####68. Define JRE i.e. Java Runtime Environment?
-Java Runtime Environment is an implementation of the Java Virtual Machine which executes Java programs. It provides the minimum requirements for executing a Java application;
+Java Runtime Environment is an implementation of the Java Virtual Machine which executes Java programs. It provides the minimum requirements for executing a Java application.
+
 ####69. What is JAR file?
-JAR files is Java Archive fles and it aggregates many files into one. It holds Java classes in a library. JAR files are built on ZIP file format and have .jar file extension.
+JAR files is Java Archive files and it aggregates many files into one. It holds Java classes in a library. JAR files are built on ZIP file format and have .jar file extension.
+
 ####70. What is a WAR file?
-This is Web Archive File and used to store XML, java classes, and JavaServer pages. which is used to distribute a collection of JavaServer Pages, Java Servlets, Java classes, XML files, static Web pages etc.
+This is Web Archive File and used to store XML, java classes, and JavaServer pages, which is used to distribute a collection of JavaServer Pages, Java Servlets, Java classes, XML files, static Web pages etc.
+
 ####71. Define JIT compiler?
-It improves the runtime performance of computer programs based on bytecode.
+It improves the runtime performance of computer programs based on byte code.
+
 ####72. What is the difference between object oriented programming language and object based programming language?
 Object based programming languages follow all the features of OOPs except Inheritance. JavaScript is an example of object based programming languages.
+
 ####73. What is the purpose of default constructor?
 The java compiler creates a default constructor only if there is no constructor in the class.
+
 ####74. Can a constructor be made final?
 No, this is not possible.
+
 ####75. What is static block?
-It is used to initialize the static data member, It is excuted before main method at the time of classloading.
+It is used to initialize the static data member. It is executed before main method at the time of class loading.
+
 ####76. Define composition?
 Holding the reference of the other class within some other class is known as composition.
+
 ####77. What is function overloading?
 If a class has multiple functions by same name but different parameters, it is known as Method Overloading.
+
 ####78. What is function overriding?
 If a subclass provides a specific implementation of a method that is already provided by its parent class, it is known as Method Overriding.
+
 ####79. Difference between Overloading and Overriding?
-Method overloading increases the readability of the program. Method overriding provides the specific implementation of the method that is already provided by its super class parameter must be different in case of overloading, parameter must be same in case of overriding.
+Method overloading increases the readability of the program. Method overriding provides the specific implementation of the method that is already provided by its super class. Parameter must be different in case of overloading, parameter must be same in case of overriding.
+
 ####80. What is final class?
 Final classes are created so the methods implemented by that class cannot be overridden. It can’t be inherited.
+
 ####81. What is NullPointerException?
 A NullPointerException is thrown when calling the instance method of a null object, accessing or modifying the field of a null object etc.
+
 ####82. What are the ways in which a thread can enter the waiting state?
 A thread can enter the waiting state by invoking its sleep() method, by blocking on IO, by unsuccessfully attempting to acquire an object's lock, or by invoking an object's wait() method. It can also enter the waiting state by invoking its (deprecated) suspend() method.
+
 ####83. How does multi-threading take place on a computer with a single CPU?
 The operating system's task scheduler allocates execution time to multiple tasks. By quickly switching between executing tasks, it creates the impression that tasks execute sequentially.
+
 ####84. What invokes a thread's run() method?
 After a thread is started, via its start() method of the Thread class, the JVM invokes the thread's run() method when the thread is initially executed.
+
 ####85. Does it matter in what order catch statements for FileNotFoundException and IOException are written?
 Yes, it does. The FileNoFoundException is inherited from the IOException. Exception's subclasses have to be caught first.
+
 ####86. What is the difference between yielding and sleeping?
 When a task invokes its yield() method, it returns to the ready state. When a task invokes its sleep() method, it returns to the waiting state.
+
 ####87. Why Vector class is used?
 The Vector class provides the capability to implement a growable array of objects. Vector proves to be very useful if you don't know the size of the array in advance, or you just need one that can change sizes over the lifetime of a program.
+
 ####88. How many bits are used to represent Unicode, ASCII, UTF-16, and UTF-8 characters?
 Unicode requires 16 bits and ASCII require 7 bits. Although the ASCII character set uses only 7 bits, it is usually represented as 8 bits. UTF-8 represents characters using 8, 16, and 18 bit patterns. UTF-16 uses 16-bit and larger bit patterns.
+
 ####89. What are Wrapper classes?
 These are classes that allow primitive types to be accessed as objects. Example: Integer, Character, Double, Boolean etc.
+
 ####90. What is the difference between a Window and a Frame?
 The Frame class extends Window to define a main application window that can have a menu bar.
+
 ####91. Which package has light weight components?
 javax.Swing package. All components in Swing, except JApplet, JDialog, JFrame and JWindow are lightweight components.
+
 ####92. What is the difference between the paint() and repaint() methods?
 The paint() method supports painting via a Graphics object. The repaint() method is used to cause paint() to be invoked by the AWT painting thread.
+
 ####93. What is the purpose of File class?
 It is used to create objects that provide access to the files and directories of a local file system.
+
 ####94. What is the difference between the Reader/Writer class hierarchy and the InputStream/OutputStream class hierarchy?
 The Reader/Writer class hierarchy is character-oriented, and the InputStream/OutputStream class hierarchy is byte-oriented.
+
 ####95. Which class should you use to obtain design information about an object?
 The Class class is used to obtain information about an object's design and java.lang.Class class instance represent classes, interfaces in a running Java application.
+
 ####96. What is the difference between static and non-static variables?
 A static variable is associated with the class as a whole rather than with specific instances of a class. Non-static variables take on unique values with each object instance.
+
 ####97. What is Serialization and deserialization?
 Serialization is the process of writing the state of an object to a byte stream. Deserialization is the process of restoring these objects.
+
 ####98. What are use cases?
 It is part of the analysis of a program and describes a situation that a program might encounter and what behavior the program should exhibit in that circumstance.
+
 ####99. Explain the use of sublass in a Java program?
-Sub class inherits all the public and protected methods and the implementation. It also inherits all the default modifier methods and their implementation.
-####100. How to add menushortcut to menu item?
+Subclass inherits all the public and protected methods and the implementation. It also inherits all the default modifier methods and their implementation.
+
+####100. How to add menu shortcut to menu item?
 If there is a button instance called b1, you may add menu short cut by calling b1.setMnemonic('F'), so the user may be able to use Alt+F to click the button.
+
 ####101. Can you write a Java class that could be used both as an applet as well as an application?
 Yes, just add a main() method to the applet.
+
 ####102. What is the difference between Swing and AWT components?
 AWT components are heavy-weight, whereas Swing components are lightweight. Heavy weight components depend on the local windowing toolkit. For example, java.awt.Button is a heavy weight component, when it is running on the Java platform for Unix platform, it maps to a real Motif button.
+
 ####103. What's the difference between constructors and other methods?
 Constructors must have the same name as the class and can not return a value. They are only called once while regular methods could be called many times.
+
 ####104. Is there any limitation of using Inheritance?
 Yes, since inheritance inherits everything from the super class and interface, it may make the subclass too clustering and sometimes error-prone when dynamic overriding or dynamic overloading in some situation.
+
 ####105. When is the ArrayStoreException thrown?
 When copying elements between different arrays, if the source or destination arguments are not arrays or their types are not compatible, an ArrayStoreException will be thrown.
+
 ####106. Can you call one constructor from another if a class has multiple constructors?
 Yes, use this() syntax.
+
 ####107. What's the difference between the methods sleep() and wait()?
 The code sleep(2000); puts thread aside for exactly two seconds. The code wait(2000), causes a wait of up to two second. A thread could stop waiting earlier if it receives the notify() or notifyAll() call. The method wait() is defined in the class Object and the method sleep() is defined in the class Thread.
+
 ####108. When ArithmeticException is thrown?
 The ArithmeticException is thrown when integer is divided by zero or taking the remainder of a number by zero. It is never thrown in floating-point operations.
+
 ####109. What is a transient variable?
-A transient variable is a variable that may not be serialized during Serialization and which is initialized by its default value during de-serialization,
+A transient variable is a variable that may not be serialized during Serialization and which is initialized by its default value during de-serialization.
+
 ####110. What is synchronization?
-Synchronization is the capability to control the access of multiple threads to shared resources. synchronized keyword in java provides locking which ensures mutual exclusive access of shared resource and prevent data race.
+Synchronization is the capability to control the access of multiple threads to shared resources. Synchronized keyword in java provides locking which ensures mutual exclusive access of shared resource and prevent data race.
+
 ####111. What is the Collections API?
 The Collections API is a set of classes and interfaces that support operations on collections of objects.
+
 ####112. Does garbage collection guarantee that a program will not run out of memory?
 Garbage collection does not guarantee that a program will not run out of memory. It is possible for programs to use up memory resources faster than they are garbage collected. It is also possible for programs to create objects that are not subject to garbage collection.
 ####113. The immediate superclass of the Applet class?
