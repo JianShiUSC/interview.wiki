@@ -64,9 +64,9 @@ String在进行运算时（如赋值、拼接等）会产生一个新的实例�
 * 定义相等运算符（== 和 !=）是为了比较String对象的值（而不是引用）  
 
 ####[23. explicit 和 implicit 的含义？](https://github.com/JianShiUSC/interview/blob/master/Example/Example/Example23/Program.cs)
-explicit 和 implicit 属于转换运算符，如用这两者可以让我们自定义的类型支持相互交换
-explicit 表示显示转换，如从 A -> B 必须进行强制类型转换（B = (B)A）
-implicit 表示隐示转换，如从 B -> A 只需直接赋值 （A = B）
+explicit 和 implicit 属于转换运算符，如用这两者可以让我们自定义的类型支持相互交换  
+explicit 表示显示转换，如从 A -> B 必须进行强制类型转换（B = (B)A）  
+implicit 表示隐示转换，如从 B -> A 只需直接赋值 （A = B）  
 隐式转换可以让我们的代码看上去更漂亮、更简洁易懂，所以最好多使用 implicit 运算符。不过，如果对象本身在转换时会损失一些信息（如精度），那么我们只能使用 explicit 运算符，以便在编译期就能警告客户调用端。
 ####[24. params 有什么用？](https://github.com/JianShiUSC/interview/blob/master/Example/Example/Example24/Program.cs)
 params关键字在方法成员的参数列表中使用，为该方法提供了参数个数可变的能力。它只能出现一次并且不能在其后再有参数定义，之前可以。
