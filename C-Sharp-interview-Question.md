@@ -33,7 +33,7 @@ this保留字不能用于静态成员的实现里，因为这时对象或结构�
 ####13. 什么是属性访问器？
 属性访问器（Property Accessor），包括get访问器和set访问器，分别用于字段的读写操作。其设计目的主要是为了实现面向对象中的封装思想。根据该思想，字段最好设为private，一个精巧的类最好不要直接把字段设为公有提供给客户调用端直接访问。另外要注意属性本身并不一定和字段相联系。
 ####[14. abstract 可以和 virtual 一起使用吗？可以和 override 一起使用吗？](https://github.com/JianShiUSC/interview/blob/master/Example/Example/Example14/Program.cs)
-abstract 修饰符不可以和 static、virtual 修饰符一起使用
+abstract 修饰符不可以和 static、virtual 修饰符一起使用  
 abstract 修饰符可以和 override 一起使用，参见第11点
 ####15. 接口可以包含哪些成员？
 接口可以包含属性、方法、索引指示器和事件，但不能包含常量、域、操作符、构造函数和析构函数，而且也不能包含任何静态成员。
