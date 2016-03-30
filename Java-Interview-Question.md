@@ -491,97 +491,109 @@ Yes, an example can be break one.
 ####157. Where import statement is used in a Java program?
 Import statement is allowed at the beginning of the program file after package statement.
 
-####157. Explain suspend() method under Thread class?
+####158. Explain suspend() method under Thread class?
 It is used to pause or temporarily stop the execution of the thread.
 
-####158. Explain isAlive() method under Thread class?
+####159. Explain isAlive() method under Thread class?
 It is used to find out whether a thread is still running or not.
-####159. What is currentThread()?
+
+####160. What is currentThread()?
 It is a public static method used to obtain a reference to the current thread.
-####160. Explain main thread under Thread class execution?
-The main thread is created automatically and it begins to execute immediately when a program starts. It ia thread from which all other child threads originate.
-####161. Life cycle of an applet includes which steps?
-Life cycle involves the following steps −
-Initialization
-Starting
-Stopping
-Destroying
-Painting
-####162. Why is the role of init() method under applets?
+
+####161. Explain main thread under Thread class execution?
+The main thread is created automatically and it begins to execute immediately when a program starts. It is a thread from which all other child threads originate.
+
+####162. Life cycle of an applet includes which steps?
+Life cycle involves the following steps
+* Initialization
+* Starting
+* Stopping
+* Destroying
+* Painting
+####163. What is the role of init() method under applets?
 It initializes the applet and is the first method to be called.
-####163. Which method is called by Applet class to load an image?
+
+####164. Which method is called by Applet class to load an image?
 getImage(URL object, filename) is used for this purpose.
-####164. Define code as an attribute of Applet?
+
+####165. Define code as an attribute of Applet?
 It is used to specify the name of the applet class.
-####165. Define canvas?
+
+####166. Define canvas?
 It is a simple drawing surface which are used for painting images or to perform other graphical operations.
-####166. Define Network Programming?
+
+####167. Define Network Programming?
 It refers to writing programs that execute across multiple devices (computers), in which the devices are all connected to each other using a network.
-####167. What is a Socket?
+
+####168. What is a Socket?
 Sockets provide the communication mechanism between two computers using TCP. A client program creates a socket on its end of the communication and attempts to connect that socket to a server.
-####168. Advantages of Java Sockets?
+
+####169. Advantages of Java Sockets?
 Sockets are flexible and sufficient. Efficient socket based programming can be easily implemented for general communications. It cause low network traffic.
-####169. Disadvantages of Java Sockets?
+
+####170. Disadvantages of Java Sockets?
 Socket based communications allows only to send packets of raw data between applications. Both the client-side and server-side have to provide mechanisms to make the data useful in any way.
-####170. Which class is used by server applications to obtain a port and listen for client requests?
+
+####171. Which class is used by server applications to obtain a port and listen for client requests?
 java.net.ServerSocket class is used by server applications to obtain a port and listen for client requests
-####171. Which class represents the socket that both the client and server use to communicate with each other?
+
+####172. Which class represents the socket that both the client and server use to communicate with each other?
 java.net.Socket class represents the socket that both the client and server use to communicate with each other.
-####172. Why Generics are used in Java?
+####173. Why Generics are used in Java?
 Generics provide compile-time type safety that allows programmers to catch invalid types at compile time. Java Generic methods and generic classes enable programmers to specify, with a single method declaration, a set of related methods or, with a single class declaration, a set of related types.
-####173. What environment variables do I need to set on my machine in order to be able to run Java programs?
+####174. What environment variables do I need to set on my machine in order to be able to run Java programs?
 CLASSPATH and PATH are the two variables.
-####174. Is there any need to import java.lang package?
+####175. Is there any need to import java.lang package?
 No, there is no need to import this package. It is by default loaded internally by the JVM.
-####175. What is Nested top-level class?
+####176. What is Nested top-level class?
 If a class is declared within a class and specify the static modifier, the compiler treats the class just like any other top-level class. Nested top-level class is an Inner class.
-####176. What is Externalizable interface?
+####177. What is Externalizable interface?
 Externalizable is an interface which contains two methods readExternal and writeExternal. These methods give you a control over the serialization mechanism.
-####177. If System.exit (0); is written at the end of the try block, will the finally block still execute?
+####178. If System.exit (0); is written at the end of the try block, will the finally block still execute?
 No in this case the finally block will not execute because when you say System.exit (0); the control immediately goes out of the program, and thus finally never executes.
-####178. What is daemon thread?
+####179. What is daemon thread?
 Daemon thread is a low priority thread, which runs intermittently in the back ground doing the garbage collection operation for the java runtime system.
-####179. Which method is used to create the daemon thread?
+####180. Which method is used to create the daemon thread?
 setDaemon method is used to create a daemon thread.
-####180. Which method must be implemented by all threads?
+####181. Which method must be implemented by all threads?
 All tasks must implement the run() method
-####181. What is the GregorianCalendar class?
+####182. What is the GregorianCalendar class?
 The GregorianCalendar provides support for traditional Western calendars
-####182. What is the SimpleTimeZone class?
+####183. What is the SimpleTimeZone class?
 The SimpleTimeZone class provides support for a Gregorian calendar .
-####183. What is the difference between the size and capacity of a Vector?
+####184. What is the difference between the size and capacity of a Vector?
 The size is the number of elements actually stored in the vector, while capacity is the maximum number of elements it can store at a given instance of time.
-####184. Can a vector contain heterogenous objects?
+####185. Can a vector contain heterogenous objects?
 Yes a Vector can contain heterogenous objects. Because a Vector stores everything in terms of Object.
-####185. What is an enumeration?
+####186. What is an enumeration?
 An enumeration is an interface containing methods for accessing the underlying data structure from which the enumeration is obtained. It allows sequential access to all the elements stored in the collection.
-####186. What is difference between Path and Classpath?
+####187. What is difference between Path and Classpath?
 Path and Classpath are operating system level environment variales. Path is defines where the system can find the executables(.exe) files and classpath is used to specify the location of .class files.
-####187. Can a class declared as private be accessed outside it's package?
+####188. Can a class declared as private be accessed outside it's package?
 No, it's not possible to accessed outside it's package.
-####188. What are the restriction imposed on a static method or a static block of code?
+####189. What are the restriction imposed on a static method or a static block of code?
 A static method should not refer to instance variables without creating an instance and cannot use "this" operator to refer the instance.
-####189. Can an Interface extend another Interface?
+####190. Can an Interface extend another Interface?
 Yes an Interface can inherit another Interface, for that matter an Interface can extend more than one Interface.
-####190. Which object oriented Concept is achieved by using overloading and overriding?
+####191. Which object oriented Concept is achieved by using overloading and overriding?
 Polymorphism
-####191. What is an object's lock and which object's have locks?
+####192. What is an object's lock and which object's have locks?
 An object's lock is a mechanism that is used by multiple threads to obtain synchronized access to the object. A thread may execute a synchronized method of an object only after it has acquired the object's lock.
-####192. What is Downcasting?
+####193. What is Downcasting?
 It is the casting from a general to a more specific type, i.e. casting down the hierarchy.
-####193. What are order of precedence and associativity and how are they used?
+####194. What are order of precedence and associativity and how are they used?
 Order of precedence determines the order in which operators are evaluated in expressions. Associatity determines whether an expression is evaluated left-to-right or right-to-left.
-####194. If a method is declared as protected, where may the method be accessed?
+####195. If a method is declared as protected, where may the method be accessed?
 A protected method may only be accessed by classes or interfaces of the same package or by subclasses of the class in which it is declared.
-####195. What is the difference between inner class and nested class?
+####196. What is the difference between inner class and nested class?
 When a class is defined within a scope of another class, then it becomes inner class. If the access modifier of the inner class is static, then it becomes nested class.
-####196. What restrictions are placed on method overriding?
+####197. What restrictions are placed on method overriding?
 Overridden methods must have the same name, argument list, and return type. The overriding method may not limit the access of the method it overrides.
-####197. What is constructor chaining and how is it achieved in Java?
+####198. What is constructor chaining and how is it achieved in Java?
 A child object constructor always first needs to construct its parent. In Java it is done via an implicit call to the no-args constructor as the first statement.
-####198. Can a double value be cast to a byte?
+####199. Can a double value be cast to a byte?
 Yes, a double value can be cast to a byte.
-####199. How does a try statement determine which catch clause should be used to handle an exception?
+####200. How does a try statement determine which catch clause should be used to handle an exception?
 When an exception is thrown within the body of a try statement, the catch clauses of the try statement are examined in the order in which they appear. The first catch clause that is capable of handling the exception is executed. The remaining catch clauses are ignored.
-####200. What will be the default values of all the elements of an array defined as an instance variable?
+####201. What will be the default values of all the elements of an array defined as an instance variable?
 If the array is an array of primitive types, then all the elements of the array will be initialized to the default value corresponding to that primitive type.
