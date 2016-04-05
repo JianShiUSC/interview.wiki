@@ -47,4 +47,6 @@ Objective-C的内存管理主要有三种方式ARC(自动内存计数)、手动�
 3). (NSAutoRealeasePool)内存池：可以通过创建和释放内存池控制内存申请和回收的时机。
 解决: 是由autorelease加入系统内存池，内存池是可以嵌套的，每个内存池都需要有一个创建释放对，就像main函数中写的一样。使用也很简单，比如[[[NSString alloc]initialWithFormat:@”Hey you!”] autorelease]，即将一个NSString对象加入到最内层的系统内存池，当我们释放这个内存池时，其中的对象都会被释放。
 
-
+####9. 原子(atomic)跟非原子(non-atomic)属性有什么区别?
+1). atomic提供多线程安全。是防止在写未完成的时候被另外一个线程读取，造成数据错误
+2). non-atomic: 在自己管理内存的环境中，解析的访问器保留并自动释放返回的值，如果指定了 nonatomic，那么访问器只是简单地返回这个值。
