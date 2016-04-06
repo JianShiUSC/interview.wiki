@@ -75,7 +75,12 @@ retain+1，release-1，release-1 = 2
 Profile -> Instruments -> Time Profiler
 
 ####13. Object-C中创建线程的方法是什么？如果在主线程中执行代码，方法是什么？如果想延时执行代码，方法又是什么?
-线程创建有三种方法：使用NSThread创建、使用GCD的dispatch、使用子类化的NSOperation，然后将其加入NSOperationQueue；在主线程执行代码，方法是performSelectorOnMainThread；如果想延时执行代码可以用performSelector:onThread:withObject:waitUntilDone:
+线程创建有三种方法：
+* 使用NSThread创建
+* 使用GCD的dispatch
+* 使用子类化的NSOperation，然后将其加入NSOperationQueue  
+在主线程执行代码，方法是performSelectorOnMainThread  
+如果想延时执行代码可以用performSelector:onThread:withObject:waitUntilDone:
 
 ####14. MVC设计模式是什么？你还熟悉什么设计模式？
 **设计模式**：并不是一种新技术，而是一种编码经验，使用比如java中的接口，iphone中的协议，继承关系等基本手段，用比较成熟的逻辑去处理某一种类型的事情，总结为所谓设计模式。面向对象编程中，java已经归纳了23种设计模式。  
