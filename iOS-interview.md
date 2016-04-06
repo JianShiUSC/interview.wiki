@@ -125,16 +125,17 @@ OC中的代理有2层含义，官方定义为 formal protocol 和 informal proto
 具体用到过的一个地方是对于按钮点击变化状态的的监控。
 比如我自定义的一个button
 
-[self?addObserver:self?forKeyPath:@"highlighted"?options:0?context:nil];
-#pragma?mark?KVO
--?(void)observeValueForKeyPath:(NSString?*)keyPath?ofObject:(id)object?change:(NSDictionary?*)change?context:(void?*)context
-{
-if?([keyPath?isEqualToString:@"highlighted"]?)?{
-[self?setNeedsDisplay];
-}
-}
+`[self addObserver:self forKeyPath:@"highlighted" options:0 context:nil];`  
+`\#pragma mark KVO`  
+`(void) observeValueForKeyPath: (NSString *)keyPath ofObject: (id)object change:(NSDictionary *)change context:(void *)context`  
+`{`  
+`if([keyPath isEqualToString:@"highlighted"])`  
+`{`  
+`[self setNeedsDisplay];`  
+`}`  
+`}`  
 
-对于系统是根据keypath去取的到相应的值发生改变，理论上来说是和kvc机制的道理是一样的。对于kvc机制如何通过key寻找到value：“当通过KVC调用对象时，比如：[self valueForKey:@”someKey”]时，程序会自动试图通过几种不同的方式解析这个调用。首先查找对象是否带有 someKey 这个方法，如果没找到，会继续查找对象是否带有someKey这个实例变量(iVar)，如果还没有找到，程序会继续试图调用 -(id) valueForUndefinedKey:这个方法。如果这个方法还是没有被实现的话，程序会抛出一个NSUndefinedKeyException异常错误。(cocoachina.com注：Key-Value Coding查找方法的时候，不仅仅会查找someKey这个方法，还会查找getsomeKey这个方法，前面加一个get，或者_someKey以及_getsomeKey这几种形式。同时，查找实例变量的时候也会不仅仅查找someKey这个变量，也会查找_someKey这个变量是否存在。)设计valueForUndefinedKey:方法的主要目的是当你使用-(id)valueForKey方法从对象中请求值时，对象能够在错误发生前，有最后的机会响应这个请求。这样做有很多好处，下面的两个例子说明了这样做的好处。“来至cocoa，这个说法应该挺有道理。因为我们知道button却是存在一个highlighted实例变量.因此为何上面我们只是add一个相关的keypath就行了，可以按照kvc查找的逻辑理解，就说的过去了。
+对于系统是根据keypath去取的到相应的值发生改变，理论上来说是和kvc机制的道理是一样的。对于kvc机制如何通过key寻找到value：“当通过KVC调用对象时，比如：[self valueForKey:@"someKey"]时，程序会自动试图通过几种不同的方式解析这个调用。首先查找对象是否带有 someKey 这个方法，如果没找到，会继续查找对象是否带有someKey这个实例变量(iVar)，如果还没有找到，程序会继续试图调用 -(id) valueForUndefinedKey:这个方法。如果这个方法还是没有被实现的话，程序会抛出一个NSUndefinedKeyException异常错误。(cocoachina.com注：Key-Value Coding查找方法的时候，不仅仅会查找someKey这个方法，还会查找getsomeKey这个方法，前面加一个get，或者_someKey以及_getsomeKey这几种形式。同时，查找实例变量的时候也会不仅仅查找someKey这个变量，也会查找_someKey这个变量是否存在。)设计valueForUndefinedKey:方法的主要目的是当你使用-(id)valueForKey方法从对象中请求值时，对象能够在错误发生前，有最后的机会响应这个请求。这样做有很多好处，下面的两个例子说明了这样做的好处。因为我们知道button却是存在一个highlighted实例变量。因此为何上面我们只是add一个相关的keypath就行了，可以按照kvc查找的逻辑理解，就说的过去了。
 
 ####20. 代理的作用？
 代理的目的是改变或传递控制链。允许一个类在某些特定时刻通知到其他类，而不需要获取到那些类的指针。可以减少框架复杂度。另外一点，代理可以理解为java中的回调监听机制的一种类似。
@@ -189,7 +190,7 @@ OC2.0有Garbage collection，但是iOS平台不提供。一般我们了解的obj
 ####35. 什么时候使用NSMutableArray，什么时候使用NSArray？
 当数组在程序运行时，需要不断变化的，使用NSMutableArray，当数组在初始化后，便不再改变的，使用NSArray。需要指出的是，使用NSArray只表明的是该数组在运行时不发生改变，即不能往NSAarry的数组里新增和删除元素，但不表明其数组內的元素的内容不能发生改变。NSArray是线程安全的，NSMutableArray不是线程安全的，多线程使用到NSMutableArray需要注意。
 
-####36. 给出委托方法的实例，并且说出UITableVIew的Data Source方法
+####36. 给出委托方法的实例，并且说出UITableView的Data Source方法
 CocoaTouch框架中用到了大量委托，其中UITableViewDelegate就是委托机制的典型应用，是一个典型的使用委托来实现适配器模式，其中UITableViewDelegate协议是目标，tableview是适配器，实现UITableViewDelegate协议，并将自身设置为tableview的delegate的对象，是被适配器，一般情况下该对象是UITableViewController。
 
 UITableVIew的Data Source方法有：  
@@ -216,7 +217,8 @@ Foundation下大部分类均有简便构造方法，我们可以通过简便构�
 使用MVC模式设计应用，其中Model层完成脱离界面，即在Model层，其可运行在任何设备上；在controller层，根据iPhone与iPad(独有UISplitViewController)的不同特点选择不同的viewController对象。在View层，可根据现实要求来设计，其中以xib文件设计时，设置其为universal。
 
 ####43. UIView的动画效果有那些？
-有很多，如 UIViewAnimationOptionCurveEaseInOut UIViewAnimationOptionCurveEaseIn UIViewAnimationOptionCurveEaseOut UIViewAnimationOptionTransitionFlipFromLeft UIViewAnimationOptionTransitionFlipFromRight UIViewAnimationOptionTransitionCurlUpUIViewAnimationOptionTransitionCurlDown
+有很多，如：  
+UIViewAnimationOptionCurveEaseInOut UIViewAnimationOptionCurveEaseIn UIViewAnimationOptionCurveEaseOut UIViewAnimationOptionTransitionFlipFromLeft UIViewAnimationOptionTransitionFlipFromRight UIViewAnimationOptionTransitionCurlUp UIViewAnimationOptionTransitionCurlDown
 
 ####44. 在iPhone应用中如何保存数据？
 有以下几种保存机制：
@@ -234,27 +236,31 @@ NSManagedObject是NSObject的子类，也是coredata的重要组成部分，它�
 NSManagedobjectContext对象负责应用和数据库之间的交互。
 
 ####48. 什么是谓词？
-谓词是通过NSPredicate，是通过给定的逻辑条件作为约束条件，完成对数据的筛选。
-predicate?=?[NSPredicate?predicateWithFormat:@"customerID?==?%d",n];
-a?=?[customers?filteredArrayUsingPredicate:predicate];
+谓词是通过NSPredicate，是通过给定的逻辑条件作为约束条件，完成对数据的筛选。  
+predicate = [NSPredicate predicateWithFormat:@"customerID == %d",n];  
+a = [customers filteredArrayUsingPredicate:predicate];
 
 ####49. 和coredata一起有哪几种持久化存储机制？
 存入到文件、存入到NSUserDefaults(系统plist文件中)、存入到Sqlite文件数据库
 
-####50. 谈谈对Block 的理解？并写出一个使用Block执行UIVew动画？
-Block是可以获取其他函数局部变量的匿名函数，其不但方便开发，并且可以大幅提高应用的执行效率(多核心CPU可直接处理Block指令)
-[UIView?transitionWithView:self.view
-duration:0.2
-options:UIViewAnimationOptionTransitionFlipFromLeft
-animations:^{?[[blueViewController?view]?removeFromSuperview];?[[self?view]?insertSubview:yellowViewController.view?atIndex:0];?}
-completion:NULL];
+####50. 谈谈对Block 的理解？并写出一个使用Block执行UIView动画？
+Block是可以获取其他函数局部变量的匿名函数，其不但方便开发，并且可以大幅提高应用的执行效率(多核心CPU可直接处理Block指令)  
+`[UIView transitionWithView:self.view`  
+`duration:0.2`  
+`options:UIViewAnimationOptionTransitionFlipFromLeft`  
+`animations:^{[[blueViewController view] removeFromSuperview]; [[self view] insertSubview:yellowViewController.view atIndex:0];}`  
+`completion:NULL];`  
 
 ####51. 写出上面代码的Block的定义。
-typedef?void(^animations)?(void);
-typedef?void(^completion)?(BOOL?finished);
+`typedef void(^animations) (void);`  
+`typedef void(^completion) (BOOL finished);`  
 
-####52. 试着使用+ beginAnimations:context:以及上述Block的定义，写出一个可以完成
-+?(void)transitionWithView:(UIView?*)view?duration:(NSTimeInterval)duration?options:(UIViewAnimationOptions)options?animations:(void?(^)(void))animations?completion:(void?(^)(BOOL?finished))completion?NS_AVAILABLE_IOS(4_0);操作的函数执行部分
+####52. 试着使用+beginAnimations: context: 以及上述Block的定义，写出一个可以完成操作的函数执行部分
+`+(void) transitionWithView: (UIView*) view`  
+`duration:(NSTimeInterval)duration`  
+`options:(UIViewAnimationOptions)options`  
+`animations:(void (^)(void))animations`  
+`completion:(void (^)(BOOL finished))completion NS_AVAILABLE_IOS(4_0);`  
 
 ####53. 做过的项目是否涉及网络访问功能，使用什么对象完成网络功能？
 ASIHTTPRequest与NSURLConnection
@@ -266,50 +272,44 @@ NSURLConnection主要用于网络访问，其中+ sendSynchronousRequest:returni
 多线程是个复杂的概念，按字面意思是同步完成多项任务，提高了资源的使用效率，从硬件、操作系统、应用软件不同的角度去看，多线程被赋予不同的内涵。对于硬件，现在市面上多数的CPU都是多核的，多核的CPU运算多线程更为出色；从操作系统角度，是多任务，现在用的主流操作系统都是多任务的，可以一边听歌、一边写博客；对于应用来说，多线程可以让应用有更快的回应，可以在网络下载时，同时响应用户的触摸操作。在iOS应用中，对多线程最初的理解，就是并发，它的含义是原来先做烧水，再摘菜，再炒菜的工作，会变成烧水的同时去摘菜，最后去炒菜。
 
 ####56. iOS 中的多线程
-iOS中的多线程，是Cocoa框架下的多线程，通过Cocoa的封装，可以让我们更为方便的使用线程，做过C++的同学可能会对线程有更多的理解，比如线程的创立，信号量、共享变量有认识，Cocoa框架下会方便很多，它对线程做了封装，有些封装，可以让我们创建的对象，本身便拥有线程，也就是线程的对象化抽象，从而减少我们的工程，提供程序的健壮性。  
+iOS中的多线程，是Cocoa框架下的多线程，通过Cocoa的封装，可以让我们更为方便的使用线程，做过C++的同学可能会对线程有更多的理解，比如线程的创立，信号量、共享变量有认识，Cocoa框架下会方便很多，它对线程做了封装，有些封装，可以让我们创建的对象，本身便拥有线程，也就是线程的对象化抽象，从而减少我们的工程，提高程序的健壮性。  
 GCD是(Grand Central Dispatch)的缩写，从系统级别提供的一个易用地多线程类库，具有运行时的特点，能充分利用多核心硬件。GCD的API接口为C语言的函数，函数参数中多数有Block，为我们提供强大的“接口”。  
-
 NSOperation与Queue：NSOperation是一个抽象类，它封装了线程的细节实现，我们可以通过子类化该对象，加上NSQueue来同面向对象的思维，管理多线程程序。具体可参看这里：一个基于NSOperation的多线程网络访问的项目。  
 NSThread：NSThread是一个控制线程执行的对象，它不如NSOperation抽象，通过它我们可以方便的得到一个线程，并控制它。但NSThread的线程之间的并发控制，是需要我们自己来控制的，可以通过NSCondition实现。  
 其他多线程：在Cocoa的框架下，通知、Timer和异步函数等都有使用多线程。
 
-####57. 在项目什么时候选择使用GCD，什么时候选择NSOperation?
+####57. 在项目什么时候选择使用GCD，什么时候选择NSOperation？
 * 项目中使用NSOperation的优点是NSOperation是对线程的高度抽象，在项目中使用它，会使项目的程序结构更好，子类化NSOperation的设计思路，是具有面向对象的优点(复用、封装)，使得实现是多线程支持，而接口简单，建议在复杂项目中使用。  
 * 项目中使用GCD的优点是GCD本身非常简单、易用，对于不复杂的多线程操作，会节省代码量，而Block参数的使用，会使代码更为易读，建议在简单项目中使用。
 
-####58. 什么是block
-对于闭包(block),有很多定义，其中闭包就是能够读取其它函数内部变量的函数，这个定义即接近本质又较好理解。对于刚接触Block的同学，会觉得有些绕，因为我们习惯写这样的程序main(){ funA();} funA(){funB();} funB(){…..}; 就是函数main调用函数A，函数A调用函数B… 函数们依次顺序执行，但现实中不全是这样的，例如项目经理M，手下有3个程序员A、B、C，当他给程序员A安排实现功能F1时，他并不等着A完成之后，再去安排B去实现F2，而是安排给A功能F1，B功能F2，C功能F3，然后可能去写技术文档，而当A遇到问题时，他会来找项目经理M，当B做完时，会通知M，这就是一个异步执行的例子。在这种情形下，Block便可大显身手，因为在项目经理M给A安排工作时，同时会告诉A如果遇到困难，如何能找到他报告问题(例如打他手机号)，这就是项目经理M给A的一个回调接口，要回掉的操作，比如接到电话，百度查询后，返回网页内容给A，这就是一个Block，在M交待工作时，已经定义好，并且取得了F1的任务号(局部变量)，确保在当A遇到问题时，才调用执行，跨函数在项目经理M查询百度，获得结果后回调该block。
+####58. 什么是block？
+对于闭包(block)，有很多定义，其中闭包就是能够读取其它函数内部变量的函数，这个定义即接近本质又较好理解。对于刚接触Block的同学，会觉得有些绕，因为我们习惯写这样的程序
+`main()`  
+`{ funA();}`  
+`funA()`  
+`{funB();}`  
+`funB(){…..};`  
+就是函数main调用函数A，函数A调用函数B… 函数们依次顺序执行，但现实中不全是这样的，例如项目经理M，手下有3个程序员A、B、C，当他给程序员A安排实现功能F1时，他并不等着A完成之后，再去安排B去实现F2，而是安排给A功能F1，B功能F2，C功能F3，然后可能去写技术文档，而当A遇到问题时，他会来找项目经理M，当B做完时，会通知M，这就是一个异步执行的例子。在这种情形下，Block便可大显身手，因为在项目经理M给A安排工作时，同时会告诉A如果遇到困难，如何能找到他报告问题(例如打他手机号)，这就是项目经理M给A的一个回调接口，要回掉的操作，比如接到电话，百度查询后，返回网页内容给A，这就是一个Block，在M交待工作时，已经定义好，并且取得了F1的任务号(局部变量)，确保在当A遇到问题时，才调用执行，跨函数在项目经理M查询百度，获得结果后回调该block。
 
 ####59. block 实现原理
 Objective-C是对C语言的扩展，block的实现是基于指针和函数指针。从计算语言的发展，最早的goto，高级语言的指针，到面向对象语言的block，从机器的思维，一步步接近人的思维，以方便开发人员更为高效、直接的描述出现实的逻辑(需求)。  
 使用实例：cocoaTouch框架下动画效果的Block的调用  
-使用typed声明block
-typedef?void(^didFinishBlock)?(NSObject?*ob);
-这就声明了一个didFinishBlock类型的block，
-然后便可用
-@property?(nonatomic,copy)?didFinishBlock?finishBlock;
-声明一个blokc对象，注意对象属性设置为copy，接到block 参数时，便会自动复制一份。
-__block是一种特殊类型，使用该关键字声明的局部变量，可以被block所改变，并且其在原函数中的值会被改变。
+使用typedef声明block
+`typedef void(^didFinishBlock) (NSObject?*ob);`  
+这就声明了一个didFinishBlock类型的block，然后便可用 `@property(nonatomic, copy)didFinishBlock finishBlock;` 声明一个block对象，注意对象属性设置为copy，接到 block 参数时，便会自动复制一份。block是一种特殊类型，使用该关键字声明的局部变量，可以被block所改变，并且其在原函数中的值会被改变。
 
 ####60. 关于block
 面试时，面试官会先问一些，是否了解block，是否使用过block，这些问题相当于开场白，往往是下面一系列问题的开始，所以一定要如实根据自己的情况回答。
 
 * 使用block和使用delegate完成委托模式有什么优点?
-首先要了解什么是委托模式，委托模式在iOS中大量应用，其在设计模式中是适配器模式中的对象适配器，Objective-C中使用id类型指向一切对象，使委托模式更为简洁。了解委托模式的细节：
-
-iOS设计模式———委托模式
-使用block实现委托模式，其优点是回调的block代码块定义在委托对象函数内部，使代码更为紧凑；适配对象不再需要实现具体某个protocol，代码更为简洁。
-
+首先要了解什么是委托模式，委托模式在iOS中大量应用，其在设计模式中是适配器模式中的对象适配器，Objective-C中使用id类型指向一切对象，使委托模式更为简洁。了解委托模式的细节：iOS设计模式———委托模式，使用block实现委托模式，其优点是回调的block代码块定义在委托对象函数内部，使代码更为紧凑；适配对象不再需要实现具体某个protocol，代码更为简洁。  
 * 多线程与block
-GCD与Block，使用 dispatch_async 系列方法，可以以指定的方式执行block
-GCD编程实例
-dispatch_async的完整定义
-
-void?dispatch_async(
-dispatch_queue_t?queue,
-dispatch_block_t?block);
-功能：在指定的队列里提交一个异步执行的block，不阻塞当前线程
-通过queue来控制block执行的线程。主线程执行前文定义的 finishBlock对象
+GCD与Block，使用 dispatch_async 系列方法，可以以指定的方式执行block  
+GCD编程实例dispatch_async的完整定义
+`void dispatch_async(`  
+`dispatch_queue_t queue,`  
+`dispatch_block_t block);`  
+功能：在指定的队列里提交一个异步执行的block，不阻塞当前线程，通过queue来控制block执行的线程。主线程执行前文定义的 finishBlock对象
 dispatch_async(dispatch_get_main_queue(),^(void){finishBlock();});
 
 ####61. 谈谈Object-C的内存管理方式及过程？
@@ -318,29 +318,26 @@ dispatch_async(dispatch_get_main_queue(),^(void){finishBlock();});
 如果你保留了某个对象，你需要(最终)释放或自动释放该对象。必须保持retain方法和release方法的使用次数相等。
 
 ####62. Object-C有私有方法吗？私有变量呢？
-objective-c 类里面的方法只有两种，静态方法和实例方法。这似乎就不是完整的面向对象了，按照OO的原则就是一个对象只暴露有用的东西。如果没有了私有方法的话，对于一些小范围的代码重用就不那么顺手了。在类里面声名一个私有方法
-@interface?Controller?:?NSObject?{?NSString?*something;?}
-+?(void)thisIsAStaticMethod;
-–?(void)thisIsAnInstanceMethod;
-@end
-@interface?Controller?(private)?-
-(void)thisIsAPrivateMethod;
-@end
-@private可以用来修饰私有变量
-
+Objective-C 类里面的方法只有两种，静态方法和实例方法。这似乎就不是完整的面向对象了，按照OO的原则就是一个对象只暴露有用的东西。如果没有了私有方法的话，对于一些小范围的代码重用就不那么顺手了。在类里面声名一个私有方法
+`@interface Controller : NSObject { NSString* something; }`  
+`+(void)thisIsAStaticMethod;`  
+`–(void)thisIsAnInstanceMethod;`  
+`@end`  
+`@interface Controller (private)`  
+`-(void)thisIsAPrivateMethod;`  
+`@end`  
+`@private可以用来修饰私有变量`  
 在Objective‐C中，所有实例变量默认都是私有的，所有实例方法默认都是公有的
 
 ####63. Object-C有多继承吗？没有的话用什么代替？cocoa 中所有的类都是 NSObject 的子类
 多继承在这里是用 protocol 委托代理 来实现的，你不用去考虑繁琐的多继承，虚基类的概念。ood的多态特性 在 obj-c 中通过委托来实现.
 
 ####64. 内存管理 Autorelease、retain、copy、assign的set方法和含义？
-初始化(alloc/init)的对象，你需要释放(release)它。例如：NSMutableArray aArray = [[NSArray alloc] init]; 后，需要 [aArray release];
-retain或copy的，你需要释放它。例如：[aArray retain] 后，需要 [aArray release];
-被传递(assign)的对象，你需要斟酌的retain和release。例如：obj2 = [[obj1 someMethod] autorelease];
-
-对象2接收对象1的一个自动释放的值，或传递一个基本数据类型(NSInteger，NSString)时：你或希望将对象2进行retain，以防止它在被使用之前就被自动释放掉。但是在retain后，一定要在适当的时候进行释放。
-
-关于索引计数(Reference Counting)的问题：retain值 = 索引计数(Reference Counting)，NSArray对象会retain(retain值加一)任何数组中的对象。当NSArray被卸载(dealloc)的时候，所有数组中的对象会 被 执行一次释放(retain值减一)。不仅仅是NSArray，任何收集类(Collection Classes)都执行类似操作。例如 NSDictionary，甚至UINavigationController。Alloc/init建立的对象，索引计数为1。无需将其再次retain。[NSArray array]和[NSDate date]等“方法”建立一个索引计数为1的对象，但是也是一个自动释放对象。所以是本地临时对象，那么无所谓了。如果是打算在全Class中使用的变量(iVar)，则必须retain它。缺省的类方法返回值都被执行了“自动释放”方法。(*如上中的NSArray)在类中的卸载方法“dealloc”中，release所有未被平衡的NS对象。(*所有未被autorelease，而retain值为1的)
+初始化(alloc/init)的对象，你需要释放(release)它。例如：NSMutableArray aArray = [[NSArray alloc] init]; 后，需要 [aArray release];  
+retain或copy的，你需要释放它。例如：[aArray retain] 后，需要 [aArray release];  
+被传递(assign)的对象，你需要斟酌的retain和release。例如：obj2 = [[obj1 someMethod] autorelease];  
+对象2接收对象1的一个自动释放的值，或传递一个基本数据类型(NSInteger，NSString)时：你或希望将对象2进行retain，以防止它在被使用之前就被自动释放掉。但是在retain后，一定要在适当的时候进行释放。  
+关于索引计数(Reference Counting)的问题：retain值 = 索引计数(Reference Counting)，NSArray对象会retain(retain值加一)任何数组中的对象。当NSArray被卸载(dealloc)的时候，所有数组中的对象会 执行一次释放(retain值减一)。不仅仅是NSArray，任何收集类(Collection Classes)都执行类似操作。例如 NSDictionary，甚至UINavigationController。Alloc/init建立的对象，索引计数为1。无需将其再次retain。[NSArray array]和[NSDate date]等"方法"建立一个索引计数为1的对象，但是也是一个自动释放对象。所以是本地临时对象，那么无所谓了。如果是打算在全Class中使用的变量(iVar)，则必须retain它。缺省的类方法返回值都被执行了“自动释放”方法。(*如上中的NSArray)在类中的卸载方法"dealloc"中，release所有未被平衡的NS对象。(*所有未被autorelease，而retain值为1的)
 
 ####65. C和 obj-c 如何混用
 * obj-c的编译器处理后缀为m的文件时，可以识别obj-c和c的代码，处理mm文件可以识别obj-c，c，c++代码，但cpp文件必须只能用c/c++代码，而且cpp文件include的头文件中，也不能出现obj-c的代码，因为cpp只是cpp
@@ -350,7 +347,7 @@ retain或copy的，你需要释放它。例如：[aArray retain] 后，需要 [a
 
 ####66. Objective-C堆和栈的区别？
 管理方式：对于栈来讲，是由编译器自动管理，无需我们手工控制；对于堆来说，释放工作由程序员控制，容易产生memory leak。  
-申请大小：栈：在Windows下，栈是向低地址扩展的数据结构，是一块连续的内存的区域。这句话的意思是栈顶的地址和栈的最大容量是系统预先规定好的，在WINDOWS下，栈的大小是2M（也有的说是1M，总之是一个编译时就确定的常数），如果申请的空间超过栈的剩余空间时，将提示overflow。因此，能从栈获得的空间较小。堆：堆是向高地址扩展的数据结构，是不连续的内存区域。这是由于系统是用链表来存储的空闲内存地址的，自然是不连续的，而链表的遍历方向是由低地址向高地址。堆的大小受限于计算机系统中有效的虚拟内存。由此可见，堆获得的空间比较灵活，也比较大。  
+申请大小：**栈**：在Windows下，栈是向低地址扩展的数据结构，是一块连续的内存的区域。这句话的意思是栈顶的地址和栈的最大容量是系统预先规定好的，在WINDOWS下，栈的大小是2M（也有的说是1M，总之是一个编译时就确定的常数），如果申请的空间超过栈的剩余空间时，将提示overflow。因此，能从栈获得的空间较小。**堆**：堆是向高地址扩展的数据结构，是不连续的内存区域。这是由于系统是用链表来存储的空闲内存地址的，自然是不连续的，而链表的遍历方向是由低地址向高地址。堆的大小受限于计算机系统中有效的虚拟内存。由此可见，堆获得的空间比较灵活，也比较大。  
 碎片问题：对于堆来讲，频繁的new/delete势必会造成内存空间的不连续，从而造成大量的碎片，使程序效率降低。对于栈来讲，则不会存在这个问题，因为栈是先进后出的队列，他们是如此的一一对应，以至于永远都不可能有一个内存块从栈中间弹出。  
 分配方式：堆都是动态分配的，没有静态分配的堆。栈有2种分配方式：静态分配和动态分配。静态分配是编译器完成的，比如局部变量的分配。动态分配由alloca函数进行分配，但是栈的动态分配和堆是不同的，他的动态分配是由编译器进行释放，无需我们手工实现。  
 分配效率：栈是机器系统提供的数据结构，计算机会在底层对栈提供支持：分配专门的寄存器存放栈的地址，压栈出栈都有专门的指令执行，这就决定了栈的效率比较高。堆则是C/C++函数库提供的，它的机制是很复杂的。
@@ -358,33 +355,29 @@ retain或copy的，你需要释放它。例如：[aArray retain] 后，需要 [a
 ####67. ViewController的didReceiveMemoryWarning怎么被调用：
 [supper didReceiveMemoryWarning];
 
-####68. 什么时候用delegate,什么时候用Notification？
+####68. 什么时候用delegate，什么时候用Notification？
 delegate针对one-to-one关系，用于sender接受到reciever的某个功能反馈值。  
 notification针对one-to-one/many/none receiver，用于通知多个object某个事件。
 
 ####69. 用预处理指令#define声明一个常数，用以表明1年中有多少秒（忽略闰年问题）
-#define SECONDS_PER_YEAR (60 * 60 * 24 * 365)UL
-#define 语法的基本知识（例如：不能以分号结束，括号的使用，等等）
-懂得预处理器将为你计算常数表达式的值，因此，直接写出你是如何计算一年中有多少秒而不是计算出实际的值，是更清晰而没有代价的。
-意识到这个表达式将使一个16位机的整型数溢出，因此要用到长整型符号L，告诉编译器这个常数是的长整型数。
-如果你在你的表达式中用到UL（表示无符号长整型），那么你有了一个好的起点。记住，第一印象很重要。
+\#define SECONDS_PER_YEAR (60 * 60 * 24 * 365)UL  
+\#define 语法的基本知识（例如：不能以分号结束，括号的使用，等等）  
+懂得预处理器将为你计算常数表达式的值，因此，直接写出你是如何计算一年中有多少秒而不是计算出实际的值，是更清晰而没有代价的。意识到这个表达式将使一个16位机的整型数溢出，因此要用到长整型符号L，告诉编译器这个常数是的长整型数。如果你在你的表达式中用到UL（表示无符号长整型），那么你有了一个好的起点。记住，第一印象很重要。
 
 ####70. 写一个"标准"宏MIN，这个宏输入两个参数并返回较小的一个。
-#define?MIN(A,B)?（（A）?<=?(B)???(A)?:?(B))
-这个测试是为下面的目的而设的：
-标识#define在宏中应用的基本知识。这是很重要的，因为直到嵌入(inline)操作符变为标准C的一部分，宏是方便产生嵌入代码的唯一方法，对于嵌入式系统来说，为了能达到要求的性能，嵌入代码经常是必须的方法。三重条件操作符的知识。这个操作符存在C语言中的原因是它使得编译器能产生比 if-then-else 更优化的代码，了解这个用法是很重要的。懂得在宏中小心地把参数用括号括起来，我也用这个问题开始讨论宏的副作用，例如：当你写下面的代码时会发生什么事？
-
-least?=?MIN(*p++,?b);
-结果是：((*p++)?<=?(b)???(*p++)?:?(*p++))
-这个表达式会产生副作用，指针p会作三次++自增操作。
+\#define MIN(A, B) ((A) <= (B) ? (A) : (B))  
+这个测试是为下面的目的而设的：标识#define在宏中应用的基本知识。这是很重要的，因为直到嵌入(inline)操作符变为标准C的一部分，宏是方便产生嵌入代码的唯一方法，对于嵌入式系统来说，为了能达到要求的性能，嵌入代码经常是必须的方法。三重条件操作符的知识。这个操作符存在C语言中的原因是它使得编译器能产生比 if-then-else 更优化的代码，了解这个用法是很重要的。懂得在宏中小心地把参数用括号括起来，我也用这个问题开始讨论宏的副作用，例如：当你写下面的代码时会发生什么事？  
+least = MIN(*p++, b);  
+结果是：((*p++) <= (b) ? (*p++) : (*p++))  
+这个表达式会产生副作用，指针p会作三次++自增操作。  
 
 ####71. 关键字const有什么含意？修饰类呢？static的作用，用于类呢？还有extern c的作用
 const 意味着"只读"，下面的声明都是什么意思？
-const?int?a;
-int?const?a;
-const?int?*a;
-int?*?const?a;
-int?const?*?a?const;
+const int a;
+int const a;
+const int* a;
+int * const a;
+int const * a const;
 前两个的作用是一样，a是一个常整型数。第三个意味着a是一个指向常整型数的指针（也就是，整型数是不可修改的，但指针可以）。第四个意思a是一个指向整型数的常指针（也就是说，指针指向的整型数是可以修改的，但指针是不可修改的）。最后一个意味着a是一个指向常整型数的常指针（也就是说，指针指向的整型数是不可修改的，同时指针也是不可修改的）。结论：关键字const的作用是为给读你代码的人传达非常有用的信息，实际上，声明一个参数为常量是为了告诉了用户这个参数的应用目的。如果你曾花很多时间清理其它人留下的垃圾，你就会很快学会感谢这点多余的信息。（当然，懂得用const的程序员很少会留下的垃圾让别人来清理的）通过给优化器一些附加的信息，使用关键字const也许能产生更紧凑的代码。合理地使用关键字const可以使编译器很自然地保护那些不希望被改变的参数，防止其被无意的代码修改。简而言之，这样可以减少bug的出现。
 * 欲阻止一个变量被改变，可以使用 const 关键字。在定义该 const 变量时，通常需要对它进行初始化，因为以后就没有机会再去改变它了；
 * 对指针来说，可以指定指针本身为 const，也可以指定指针所指的数据为 const，或二者同时指定为 const；
@@ -418,7 +411,7 @@ int?const?*?a?const;
 * 但对于一些要求同时进行并且又要共享某些变量的并发操作，只能用线程，不能用进程。
 
 ####76. 列举几种进程的同步机制，并比较其优缺点。
-原子操作 ?信号量机制 ? ?自旋锁 ? ?管程，会合，分布式系统
+原子操作 信号量机制 自旋锁 管程，会合，分布式系统
 
 ####77. 进程之间通信的途径
 共享存储系统消息传递系统管道：以文件系统为基础
@@ -493,9 +486,9 @@ TCP全称是Transmission Control Protocol，中文名为传输控制协议，它
 * 通过计算校验和，进行传输数据的完整性检查。
 TCP提供的是面向连接的、可靠的数据流传输，而UDP提供的是非面向连接的、不可靠的数据流传输。简单的说，TCP注重数据安全，而UDP数据传输快点，但安全性一般
 
-####88. 你了解svn,cvs等版本控制工具么？
-版本控制 svn，cvs 是两种版控制的器,需要配套相关的svn，cvs服务器。  
-scm是xcode里配置版本控制的地方。版本控制的原理就是a和b同时开发一个项目，a写完当天的代码之后把代码提交给服务器，b要做的时候先从服务器得到最新版本，就可以接着做。 如果a和b都要提交给服务器，并且同时修改了同一个方法，就会产生代码冲突，如果a先提交，那么b提交时，服务器可以提示冲突的代码，b可以清晰的看到，并做出相应的修改或融合后再提交到服务器。
+####88. 你了解svn, cvs等版本控制工具么？
+版本控制 svn，cvs 是两种版控制的器，需要配套相关的svn，cvs服务器。  
+scm是xcode里配置版本控制的地方。版本控制的原理就是a和b同时开发一个项目，a写完当天的代码之后把代码提交给服务器，b要做的时候先从服务器得到最新版本，就可以接着做。如果a和b都要提交给服务器，并且同时修改了同一个方法，就会产生代码冲突，如果a先提交，那么b提交时，服务器可以提示冲突的代码，b可以清晰的看到，并做出相应的修改或融合后再提交到服务器。
 
 ####89. 什么是push。
 客户端程序留下后门端口，客户端总是监听针对这个后门的请求，于是服务器可以主动像这个端口推送消息。
@@ -513,8 +506,7 @@ scm是xcode里配置版本控制的地方。版本控制的原理就是a和b同�
 ui框架，导入320工程作为框架包如同添加一个普通框架一样。cover(open) ?flower框架 (2d 仿射技术)，内部核心类是CATransform3D.
 
 ####95. 什么是沙盒模型？哪些操作是属于私有api范畴?
-某个iphone工程进行文件操作有此工程对应的指定的位置，不能逾越。
-iphone沙箱模型的有四个文件夹documents，tmp，app，Library，永久数据存储一般放documents文件夹，得到模拟器的路径的可使用NSHomeDirectory()方法。Nsuserdefaults保存的文件在tmp文件夹里。
+某个iphone工程进行文件操作有此工程对应的指定的位置，不能逾越。iphone沙箱模型的有四个文件夹documents，tmp，app，Library，永久数据存储一般放documents文件夹，得到模拟器的路径的可使用NSHomeDirectory()方法。Nsuserdefaults保存的文件在tmp文件夹里。
 
 ####96. 在一个对象的方法里面：self.name = "object"；和 name = "object" 有什么不同吗?
 self.name = "object"：会调用对象的setName()方法；
@@ -561,46 +553,35 @@ viewDidUnload 当试图控制器从内存释放自己的方法的时候调用，
 viewVillAppear 当试图将要添加到窗口中并且还不可见的时候或者上层视图移出图层后本视图变成顶级视图时调用该方法，用于执行诸如改变视图方向等的操作。实现该方法时确保调用 [super viewWillAppear:
 viewDidAppear 当视图添加到窗口中以后或者上层视图移出图层后本视图变成顶级视图时调用，用于放置那些需要在视图显示后执行的代码。确保调用 [super viewDidAppear：] 。
 
-104. 动画有基本类型有哪几种；表视图有哪几种基本样式。
+####104. 动画有基本类型有哪几种；表视图有哪几种基本样式。
 动画有两种基本类型：隐式动画和显式动画。
 
-105. 实现简单的表格显示需要设置UITableView的什么属性、实现什么协议？
+####105. 实现简单的表格显示需要设置UITableView的什么属性、实现什么协议？
 实现简单的表格显示需要设置 UITableView 的 dataSource 和 delegate 属性，实现UITableViewDataSource 和 UITableViewDelegate 协议。
 
-106. Cocoa Touch提供了哪几种Core Animation过渡类型？
+####106. Cocoa Touch提供了哪几种Core Animation过渡类型？
 Cocoa Touch 提供了 4 种 Core Animation 过渡类型，分别为：交叉淡化、推挤、显示和覆盖。
 
-107. UIView与CLayer有什么区别？
-UIView 是 iOS 系统中界面元素的基础，所有的界面元素都是继承自它。它本身完全是由 CoreAnimation 来实现的。它真正的绘图部分，是由一个 CALayer 类来管理。 UIView 本身更像是一个 CALayer 的管理器，访问它的跟绘图和跟坐标有关的属性。
-
-UIView 有个重要属性 layer，可以返回它的主 CALayer 实例。
-
-UIView 的 CALayer 类似 UIView 的子 View 树形结构，也可以向它的 layer 上添加子layer，来完成某些特殊的表示。即 CALayer 层是可以嵌套的。
-
-UIView 的 layer 树形在系统内部，被维护着三份 copy。分别是逻辑树，这里是代码可以操纵的；动画树，是一个中间层，系统就在这一层上更改属性，进行各种渲染操作；显示树，其内容就是当前正被显示在屏幕上得内容。
-
+####107. UIView与CLayer有什么区别？
+UIView 是 iOS 系统中界面元素的基础，所有的界面元素都是继承自它。它本身完全是由 CoreAnimation 来实现的。它真正的绘图部分，是由一个 CALayer 类来管理。 UIView 本身更像是一个 CALayer 的管理器，访问它的跟绘图和跟坐标有关的属性。UIView 有个重要属性 layer，可以返回它的主 CALayer 实例。UIView 的 CALayer 类似 UIView 的子 View 树形结构，也可以向它的 layer 上添加子layer，来完成某些特殊的表示。即 CALayer 层是可以嵌套的。UIView 的 layer 树形在系统内部，被维护着三份 copy。分别是逻辑树，这里是代码可以操纵的；动画树，是一个中间层，系统就在这一层上更改属性，进行各种渲染操作；显示树，其内容就是当前正被显示在屏幕上得内容。
 * 动画的运作：对 UIView 的 subLayer （非主 Layer）属性进行更改，系统将自动进行动画生成，动画持续时间的缺省值似乎是 0.5 秒。
-
 * 坐标系统： CALayer 的坐标系统比 UIView 多了一个 anchorPoint 属性，使用CGPoint 结构表示，值域是 0~1 ，是个比例值。这个点是各种图形变换的坐标原点，同时会更改 layer 的 position 的位置，它的缺省值是 {0.5,0.5} ，即在 layer 的中央。
-
 * 渲染：当更新层，改变不能立即显示在屏幕上。当所有的层都准备好时，可以调用setNeedsDisplay 方法来重绘显示。
-
 * 变换：要在一个层中添加一个 3D 或仿射变换，可以分别设置层的 transform 或affineTransform 属性。
-
 * 变形：Quartz Core 的渲染能力，使二维图像可以被自由操纵，就好像是三维的。图像可以在一个三维坐标系中以任意角度被旋转，缩放和倾斜。 CATransform3D 的一套方法提供了一些魔术般的变换效果。
 
-108. Quatrz 2D的绘图功能的三个核心概念是什么并简述其作用。
+####108. Quatrz 2D的绘图功能的三个核心概念是什么并简述其作用。
 上下文：主要用于描述图形写入哪里；  
 路径：是在图层上绘制的内容；  
 状态：用于保存配置变换的值、填充和轮廓， alpha 值等。
 
-109. iPhone OS主要提供了几种播放音频的方法？
+####109. iPhone OS主要提供了几种播放音频的方法？
 SystemSound Services
 AVAudioPlayer 类
 Audio Queue Services
 OpenAL
 
-110. 使用AVAudioPlayer类调用哪个框架、使用步骤？
+####110. 使用AVAudioPlayer类调用哪个框架、使用步骤？
 AVFoundation.framework
 
 步骤：
@@ -610,27 +591,23 @@ AVFoundation.framework
 * 监控音量水平；
 * 回放进度和拖拽播放。
 
-111. 有哪几种手势通知方法、写清楚方法名？
+####111. 有哪几种手势通知方法、写清楚方法名？
 -(void)touchesBegan:(NSSet*)touchedwithEvent:(UIEvent*)event;
-
 -(void)touchesMoved:(NSSet*)touched withEvent:(UIEvent*)event;
-
 -(void)touchesEnded:(NSSet*)touchedwithEvent:(UIEvent*)event;
-
 -(void)touchesCanceled:(NSSet*)touchedwithEvent:(UIEvent*)event;
 
-112. CFSocket使用有哪几个步骤。
+####112. CFSocket使用有哪几个步骤。
+创建 Socket 的上下文；创建 Socket；配置要访问的服务器信息；封装服务器信息；连接服务器；
 
-创建 Socket 的上下文；创建 Socket ；配置要访问的服务器信息；封装服务器信息；连接服务器；
+####113. Core Foundation中提供了哪几种操作Socket的方法？
+CFNetwork、CFSocket 和 BSD Socket 。
 
-113. Core Foundation中提供了哪几种操作Socket的方法？
-CFNetwork 、 CFSocket 和 BSD Socket 。
-
-114. 解析XML文件有哪几种方式？
+####114. 解析XML文件有哪几种方式？
 以 DOM 方式解析 XML 文件；以 SAX 方式解析 XML 文件；
 
-115. ios 平台怎么做数据的持久化?coredata 和sqlite有无必然联系？coredata是一个关系型数据库吗？
-iOS 中可以有四种持久化数据的方式：属性列表(plist)、对象归档、 SQLite3 和 Core Data； core data 可以使你以图形界面的方式快速的定义 app 的数据模型，同时在你的代码中容易获取到它。 coredata 提供了基础结构去处理常用的功能，例如保存，恢复，撤销和重做，允许你在 app 中继续创建新的任务。在使用 core data 的时候，你不用安装额外的数据库系统，因为 core data 使用内置的 sqlite 数据库。 core data 将你 app 的模型层放入到一组定义在内存中的数据对象。 coredata 会追踪这些对象的改变，同时可以根据需要做相反的改变，例如用户执行撤销命令。当 core data 在对你 app 数据的改变进行保存的时候， core data 会把这些数据归档，并永久性保存。 mac os x 中sqlite 库，它是一个轻量级功能强大的关系数据引擎，也很容易嵌入到应用程序。可以在多个平台使用， sqlite 是一个轻量级的嵌入式 sql 数据库编程。与 core data 框架不同的是， sqlite 是使用程序式的， sql 的主要的 API 来直接操作数据表。 Core Data 不是一个关系型数据库，也不是关系型数据库管理系统 (RDBMS) 。虽然 Core Dta 支持SQLite 作为一种存储类型，但它不能使用任意的 SQLite 数据库。 Core Data 在使用的过程种自己创建这个数据库。 Core Data 支持对一、对多的关系。
+####115. ios平台怎么做数据的持久化？coredata 和sqlite有无必然联系？coredata是一个关系型数据库吗？
+iOS 中可以有四种持久化数据的方式：属性列表(plist)、对象归档、SQLite3 和 Core Data；coredata 可以使你以图形界面的方式快速的定义 app 的数据模型，同时在你的代码中容易获取到它。coredata 提供了基础结构去处理常用的功能，例如保存，恢复，撤销和重做，允许你在 app 中继续创建新的任务。在使用 coredata 的时候，你不用安装额外的数据库系统，因为 coredata 使用内置的 sqlite 数据库。coredata 将你 app 的模型层放入到一组定义在内存中的数据对象。coredata 会追踪这些对象的改变，同时可以根据需要做相反的改变，例如用户执行撤销命令。当 coredata 在对你 app 数据的改变进行保存的时候，coredata 会把这些数据归档，并永久性保存。mac os x 中sqlite 库，它是一个轻量级功能强大的关系数据引擎，也很容易嵌入到应用程序。可以在多个平台使用，sqlite 是一个轻量级的嵌入式 sql 数据库编程。与 coredata 框架不同的是，sqlite 是使用程序式的，sql 的主要的 API 来直接操作数据表。Core Data 不是一个关系型数据库，也不是关系型数据库管理系统 (RDBMS) 。虽然 Core Dta 支持SQLite 作为一种存储类型，但它不能使用任意的 SQLite 数据库。Core Data 在使用的过程种自己创建这个数据库。Core Data 支持对一、对多的关系。
 
-116. tableView 的重用机制？
-UITableView 通过重用单元格来达到节省内存的目的: 通过为每个单元格指定一个重用标识符(reuseIdentifier),即指定了单元格的种类,以及当单元格滚出屏幕时,允许恢复单元格以便重用.对于不同种类的单元格使用不同的ID,对于简单的表格,一个标识符就够了.
+####116. tableView 的重用机制？
+UITableView 通过重用单元格来达到节省内存的目的: 通过为每个单元格指定一个重用标识符(reuseIdentifier)，即指定了单元格的种类，以及当单元格滚出屏幕时，允许恢复单元格以便重用。对于不同种类的单元格使用不同的ID，对于简单的表格，一个标识符就够了。
