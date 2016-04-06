@@ -52,7 +52,7 @@ Objective-C的内存管理主要有三种方式Automatic Reference Counting(自�
 * non-atomic: 在自己管理内存的环境中，解析的访问器保留并自动释放返回的值，如果指定了 nonatomic，那么访问器只是简单地返回这个值。
 
 ####10. 看下面的程序，第一个NSLog会输出什么？这时str的retainCount是多少？第二个和第三个呢？为什么？
-`NSMutableArray* ary = [[NSMutableArray array] retain];` //ary的计数器为2  
+`NSMutableArray* ary = [[NSMutableArray array] retain];`  
 `NSString* str = [NSString stringWithFormat: @"test"];` //test1 创建 +1  
 `[str retain];` //retain +1  
 `[ary addObject:str];` // 执行 add +1  
