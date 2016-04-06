@@ -592,9 +592,9 @@ AVFoundation.framework
 * 回放进度和拖拽播放。
 
 ####111. 有哪几种手势通知方法、写清楚方法名？
--(void)touchesBegan:(NSSet*)touchedwithEvent:(UIEvent*)event;
--(void)touchesMoved:(NSSet*)touched withEvent:(UIEvent*)event;
--(void)touchesEnded:(NSSet*)touchedwithEvent:(UIEvent*)event;
+-(void)touchesBegan:(NSSet*)touchedwithEvent:(UIEvent*)event;  
+-(void)touchesMoved:(NSSet*)touched withEvent:(UIEvent*)event;  
+-(void)touchesEnded:(NSSet*)touchedwithEvent:(UIEvent*)event;  
 -(void)touchesCanceled:(NSSet*)touchedwithEvent:(UIEvent*)event;
 
 ####112. CFSocket使用有哪几个步骤。
