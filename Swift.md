@@ -25,3 +25,5 @@ It uses a "radio station"-like broadcast mechanism.
 Controllers (or the Model) "tune in" to interesting stuff.
 A View might "tune in", but probably not to a Model's "station".
 Now combine MVC groups to make complicated programs ...
+
+Optional: an optional is just an enum
